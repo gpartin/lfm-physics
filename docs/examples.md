@@ -1,5 +1,9 @@
 # Examples
 
+> **Historical package 1.x material.** These scripts use the retained
+> scalar-chi/Laplacian engine. They do not implement the V3.7 action and their
+> outputs are not V3.7 evidence.
+
 The `examples/` directory contains fourteen self-contained scripts that form a
 progressive tutorial, from vacuum to a full universe simulation.  Run them in
 order — each one builds on the concepts introduced by the previous.

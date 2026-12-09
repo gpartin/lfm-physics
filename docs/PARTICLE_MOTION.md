@@ -1,5 +1,8 @@
 # LFM Particle Motion: How Solitons Move on the Lattice
 
+> **Historical package 1.x material.** The solver described here is retained
+> for reproduction only and is not a V3.7 particle or electron result.
+
 ## Overview
 
 Particles in LFM are **standing waves trapped in self-consistent χ-wells**.

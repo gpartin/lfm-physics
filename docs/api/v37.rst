@@ -1,0 +1,11 @@
+V3.7 canonical research API
+===========================
+
+.. automodule:: lfm.v37
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+The functions in this module implement the finite periodic V3.7 action. The
+older :mod:`lfm.simulation` and :mod:`lfm.core.integrator` modules are retained
+for package 1.x reproduction and do not implement this action.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "framework": "LeanEinstein V3.7 directed C19 area-plus-spring action",
+  "status": "CANONICAL_PACKAGE_API",
+  "source": {
+    "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
+    "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
+    "action_path": "LeanEinstein/V37Substrate.lean",
+    "variation_path": "LeanEinstein/Stage1/VariationalTools.lean",
+    "equations_path": "LeanEinstein/Stage1/Equations.lean"
+  },
+  "source_sha256": {
+    "LeanEinstein/V37Substrate.lean": "c8739d42b41dc9338ef4e35a20435a923826419d6c0af2d622171b71e6eafcdc",
+    "LeanEinstein/Stage1/VariationalTools.lean": "fe0a039ecb049898ea57714d31fc7fd082b39a40ae7bc0651886ea71994eebe2",
+    "LeanEinstein/Stage1/Equations.lean": "420099d94064ff97f0f7f969fad001327ef0afb053b224217a3d5d8d8c4bae8b"
+  },
+  "fields": {"Psi": "C^3", "chi": "C^3"},
+  "constants": {"chi0": 19, "B": 1, "kappa": 19},
+  "boundary": "periodic",
+  "bond_counting": "18 directed C19 neighbors per site"
+}

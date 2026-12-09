@@ -1,6 +1,11 @@
 """Shared test fixtures."""
 
+import os
+
 import pytest
+
+# Plot tests render files/objects; they must not require a desktop display.
+os.environ.setdefault("MPLBACKEND", "Agg")
 
 from lfm.config import FieldLevel, SimulationConfig
 

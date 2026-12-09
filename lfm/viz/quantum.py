@@ -1090,7 +1090,12 @@ def _render_pyvista(
     grid.cell_data["field"] = field.ravel(order="F").astype(float)
 
     plotter = pv.Plotter(title=title or "LFM Field Volume")
-    plotter.add_volume(grid, scalars="field", cmap=colormap, opacity=opacity)
+    plotter.add_volume(
+        grid,
+        scalars="field",
+        cmap=colormap,  # type: ignore[arg-type]
+        opacity=opacity,
+    )
 
     if threshold is not None:
         surf = grid.contour([threshold], scalars="field")

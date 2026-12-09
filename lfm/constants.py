@@ -1,6 +1,10 @@
-"""
-LFM Fundamental Constants
-=========================
+"""Historical package 1.x scalar-chi constants.
+
+These values support the retained pre-V3.7 engine.  They are not the constants
+of the canonical ``lfm.v37`` API, where chi0=19, B=1, and kappa=19.
+
+Legacy LFM Constants
+====================
 
 ALL parameters derived from χ₀ = 19 (3D lattice geometry: 1+6+12 = 19).
 This is the SINGLE SOURCE OF TRUTH for LFM constants.

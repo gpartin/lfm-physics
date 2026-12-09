@@ -690,9 +690,8 @@ def test_top_level_imports():
 def test_version_is_v12():
     import lfm
 
-    parts = lfm.__version__.split(".")
-    assert int(parts[0]) >= 1
-    assert int(parts[1]) >= 2
+    major, minor, *_ = (int(part) for part in lfm.__version__.split("."))
+    assert (major, minor) >= (1, 2)
 
 
 # ═══════════════════════════════════════════════════════════════════════

@@ -1,5 +1,8 @@
-Core numerics
-=============
+Legacy package 1.x core numerics
+================================
+
+The stencil and integrator below do not implement the V3.7 area-plus-spring
+action.
 
 Stencils
 --------

@@ -66,10 +66,36 @@ jobs:
           python-version: "3.12"
 
       - name: Install build tools
-        run: pip install build
+        run: pip install build twine
+
+      - name: Verify tag matches package version
+        shell: python
+        run: |
+          import os
+          import pathlib
+          import tomllib
+
+          version = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]["version"]
+          tag = os.environ["GITHUB_REF_NAME"]
+          if tag != f"v{version}":
+              raise SystemExit(f"tag {tag!r} does not match package version {version!r}")
 
       - name: Build package
         run: python -m build
+
+      - name: Check distributions and V3.7 authority payload
+        shell: python
+        run: |
+          import glob
+          import zipfile
+
+          wheel, = glob.glob("dist/*.whl")
+          with zipfile.ZipFile(wheel) as archive:
+              if "lfm/v37/authority.json" not in archive.namelist():
+                  raise SystemExit("wheel is missing lfm/v37/authority.json")
+
+      - name: Validate package metadata
+        run: python -m twine check dist/*
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1

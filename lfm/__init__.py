@@ -1,21 +1,12 @@
-"""
-LFM — Lattice Field Medium Physics Library
-===========================================
+"""Lattice Field Medium numerical research library.
 
-Simulate the universe from two equations.
-
-Quick start::
-
-    import lfm
-
-    sim = lfm.Simulation(lfm.SimulationConfig(grid_size=64))
-    sim.place_soliton((32, 32, 32), amplitude=6.0)
-    sim.equilibrate()
-    sim.run(steps=2000)
-    print(sim.metrics())
+Version 2.0 promotes the finite periodic LeanEinstein V3.7 action through
+``V37Simulation`` and ``V37Config``.  Package 1.x's scalar-chi API remains
+importable for historical reproduction and is also grouped in ``lfm.legacy``.
+It does not implement V3.7.
 """
 
-__version__ = "1.4.5"
+__version__ = "2.0.0"
 
 from lfm.analysis import (
     angular_momentum_density,
@@ -312,12 +303,49 @@ from lfm.scenarios import (
 from lfm.simulation import Simulation
 from lfm.sweep import sweep, sweep_2d
 from lfm.units import CosmicScale, PlanckScale
+from lfm.v37 import (
+    V37Acceleration,
+    V37Composites,
+    V37Config,
+    V37Potential,
+    V37Simulation,
+    V37State,
+)
+from lfm.v37 import (
+    accelerations as v37_accelerations,
+)
+from lfm.v37 import (
+    centered_step as v37_centered_step,
+)
+from lfm.v37 import (
+    hamiltonian as v37_hamiltonian,
+)
+from lfm.v37 import (
+    lagrangian as v37_lagrangian,
+)
+from lfm.v37 import (
+    potential_energy as v37_potential_energy,
+)
 from lfm.viz.celestial import animate_celestial_3d
 from lfm.viz.collision import animate_collision_3d
 from lfm.viz.quantum import animate_3d_slices, animate_double_slit_3d
 
 __all__ = [
     "__version__",
+    # Canonical LeanEinstein V3.7 API
+    "V37Acceleration",
+    "V37Composites",
+    "V37Config",
+    "V37Potential",
+    "V37Simulation",
+    "V37State",
+    "v37_accelerations",
+    "v37_centered_step",
+    "v37_hamiltonian",
+    "v37_lagrangian",
+    "v37_potential_energy",
+    # The remaining exports are retained pre-V3.7 APIs. Prefer lfm.legacy
+    # when reproducing package 1.x work.
     # Constants
     "CHI0",
     "D",

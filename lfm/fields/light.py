@@ -47,7 +47,7 @@ Direct usage::
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -58,7 +58,7 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 
-def _runtime_float_dtype(*arrays: object) -> type[np.float32] | type[np.float64]:
+def _runtime_float_dtype(*arrays: object) -> Any:
     """Use float64 only when a caller explicitly supplies float64 arrays."""
     for arr in arrays:
         dtype = getattr(arr, "dtype", None)

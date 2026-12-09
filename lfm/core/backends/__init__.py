@@ -25,6 +25,25 @@ except ImportError:
     CUPY_AVAILABLE = False
 
 
+def _cuda_device_available() -> bool:
+    """Return whether CuPy can access at least one CUDA device.
+
+    Importing CuPy only proves that its Python package is installed.  Driver
+    mismatches, container isolation, and ``CUDA_VISIBLE_DEVICES`` can still
+    leave the process without a usable device.  Auto-selection must not pick
+    the GPU backend in those cases.
+    """
+    if not CUPY_AVAILABLE or CupyBackend is None:
+        return False
+
+    try:
+        import cupy as cp
+
+        return bool(cp.cuda.runtime.getDeviceCount())
+    except Exception:  # CuPy exposes several driver/runtime exception types.
+        return False
+
+
 def get_backend(preference: str = "auto") -> NumpyBackend:
     """Get a compute backend instance.
 
@@ -55,11 +74,13 @@ def get_backend(preference: str = "auto") -> NumpyBackend:
 
     if preference == "gpu":
         if not CUPY_AVAILABLE or CupyBackend is None:
-            raise ImportError("CuPy not available. Install with: pip install lfm-physics[gpu]")
+            raise ImportError("CuPy not installed. Install with: pip install lfm-physics[gpu]")
+        if not _cuda_device_available():
+            raise RuntimeError("CuPy is installed, but no usable CUDA device is available")
         return CupyBackend()  # type: ignore[return-value]
 
     if preference == "auto":
-        if CUPY_AVAILABLE and CupyBackend is not None:
+        if _cuda_device_available():
             return CupyBackend()  # type: ignore[return-value]
         return NumpyBackend()
 
@@ -74,8 +95,8 @@ def get_backend(preference: str = "auto") -> NumpyBackend:
 
 
 def gpu_available() -> bool:
-    """Check whether the GPU (CuPy) backend is available."""
-    return CUPY_AVAILABLE
+    """Check whether CuPy and a usable CUDA device are available."""
+    return _cuda_device_available()
 
 
 __all__ = ["get_backend", "gpu_available", "NumpyBackend"]
