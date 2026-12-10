@@ -1,7 +1,8 @@
 # Canonical patterns and measurements
 
-Version 3.1 treats `lfm-physics` as an executable canonical-equation and
-pattern library. Formal derivation remains outside this package. The package
+Version 3.1 introduced the executable canonical-equation and pattern library.
+Version 3.2 binds those measurements to explicit derivation contracts and
+adversarial controls. Formal proof remains outside this package. The package
 constructs states supported by the pinned derivations, evolves them with the
 same V3.7 action, and measures registered equation residuals.
 

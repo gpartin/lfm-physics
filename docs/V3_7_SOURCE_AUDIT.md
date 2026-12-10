@@ -72,7 +72,7 @@ contracts for the scoped equations. Proof status comes from the cited Lean
 repositories, not from the Python tests. Open physical interpretations remain
 explicitly open in the equation registry.
 
-## Version 3.1 pattern and measurement layer
+## Pattern and measurement layer introduced in version 3.1
 
 The pattern API adds no force or evolution term. `LatticePattern` stores the
 two committed native layers required by the centered recurrence, and

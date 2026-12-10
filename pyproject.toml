@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfm-physics"
-version = "3.1.0"
-description = "Lean-backed V3.7 Lattice Field Medium action and equation library"
+version = "3.2.0"
+description = "Lean-backed V3.7 LFM simulation and falsifiable derivation toolkit"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 authors = [
     { name = "Greg D. Partin", email = "gpartin@gmail.com" },
 ]
@@ -54,7 +54,7 @@ docs = [
 
 [project.urls]
 Homepage = "https://github.com/gpartin/lfm-physics"
-Documentation = "https://lfm-physics.readthedocs.io"
+Documentation = "https://gpartin.github.io/lfm-physics/"
 Repository = "https://github.com/gpartin/lfm-physics"
 Issues = "https://github.com/gpartin/lfm-physics/issues"
 

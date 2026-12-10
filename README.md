@@ -13,11 +13,12 @@ fields,
 Psi_i(t), chi_i(t) in C^3.
 ```
 
-The package contains only this current action, its reciprocal governing
-equations, the synchronous centered update, canonical pattern constructors,
-and equation measurements supported by the current Lean and Paper 45
-derivations. It contains no scalar-chi engine, historical GOV API, particle
-catalog, fitted force, or compatibility layer.
+The package contains this current action, its reciprocal governing equations,
+the synchronous centered update, canonical pattern constructors, a 17-record
+derivation registry, adversarial controls, refinement gates, diagnostics, safe
+checkpoints, and checksummed evidence bundles. It contains no scalar-chi
+engine, historical GOV API, particle catalog, fitted force, or compatibility
+layer.
 
 This is a mathematical research library. Its scoped continuum results do not
 by themselves establish a localized electron, interacting charge, universal
@@ -208,6 +209,37 @@ for equation in lfm.ALL_EQUATIONS:
     print(equation.identifier, equation.status, equation.equation)
 ```
 
+## Falsifiable derivation workflow
+
+```python
+import lfm
+
+registry = lfm.default_registry()
+evaluation = registry.evaluate(
+    "LIM-V37-CONT",
+    {"residual": [0.0, 0.0], "reference": [1.0, 1.0]},
+)
+print(evaluation.spec.evidence_kind, evaluation.report.matches_equation)
+
+red_team = lfm.run_builtin_red_team()
+assert red_team.passed
+```
+
+All 17 equation records have a contract. The three open targets remain
+non-executable. The five package constructors have independent negative
+controls; other derived consequences accept residual terms assembled by the
+caller rather than secretly constructing both the candidate and its test.
+See [`docs/DERIVATION_TESTING.md`](docs/DERIVATION_TESTING.md).
+
+Checkpoints use NPZ with pickle disabled. Evidence bundles include source and
+configuration records plus a SHA-256 manifest. See
+[`docs/REPRODUCIBLE_EVIDENCE.md`](docs/REPRODUCIBLE_EVIDENCE.md).
+
+The bundled red team is maintainer-authored software verification, not an
+independent reproduction or experimental validation. External replication is
+specified in
+[`docs/INDEPENDENT_REPLICATION.md`](docs/INDEPENDENT_REPLICATION.md).
+
 ## Development
 
 ```bash
@@ -218,6 +250,8 @@ python -m pytest
 ruff check lfm tests
 ruff format --check lfm tests
 mypy lfm --ignore-missing-imports --no-error-summary
+python scripts/red_team_release.py
+sphinx-build -W --keep-going -b html docs docs/_build/html
 ```
 
 Source commits and SHA-256 receipts are packaged in

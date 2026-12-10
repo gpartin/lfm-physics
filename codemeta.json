@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "lfm-physics",
+  "version": "3.2.0",
+  "description": "Lean-backed V3.7 LFM simulation and falsifiable derivation toolkit",
+  "codeRepository": "https://github.com/gpartin/lfm-physics",
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.10-3.12",
+  "author": {
+    "@type": "Person",
+    "givenName": "Greg D.",
+    "familyName": "Partin",
+    "@id": "https://orcid.org/0009-0004-0327-6528"
+  }
+}

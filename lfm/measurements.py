@@ -329,20 +329,43 @@ def measure_dirac_pattern(pattern: DiracPlaneWave, *, tolerance: float = 1.0e-10
     return measure_dirac(pattern.spinor, pattern.spinor_t, tolerance=tolerance)
 
 
+def _native_subject(subject: Any) -> tuple[V37State, float]:
+    if hasattr(subject, "state") and callable(subject.state) and hasattr(subject, "dt"):
+        return subject.state(), float(subject.dt)
+    if isinstance(subject, tuple) and len(subject) == 2 and isinstance(subject[0], V37State):
+        return subject[0], float(subject[1])
+    raise TypeError("native derivation subject must be a LatticePattern or (V37State, dt)")
+
+
+def measure_klein_gordon_subject(subject: Any, **kwargs: Any) -> KleinGordonReport:
+    state, dt = _native_subject(subject)
+    return measure_klein_gordon(state, dt, **kwargs)
+
+
+def measure_schrodinger_subject(subject: Any, **kwargs: Any) -> SchrodingerReport:
+    state, dt = _native_subject(subject)
+    return measure_schrodinger(state, dt, **kwargs)
+
+
+def measure_maxwell_subject(subject: Any, **kwargs: Any) -> MaxwellWaveReport:
+    state, dt = _native_subject(subject)
+    return measure_maxwell(state, dt, **kwargs)
+
+
+def measure_dirac_subject(subject: Any, **kwargs: Any) -> DiracReport:
+    if not all(hasattr(subject, name) for name in ("spinor", "spinor_t")):
+        raise TypeError("Dirac subject must expose spinor and spinor_t readouts")
+    return measure_dirac(subject.spinor, subject.spinor_t, **kwargs)
+
+
 def measure_pattern(pattern: Any) -> Any:
     """Dispatch a canonical pattern to its registered equation measurement."""
     equation_id = getattr(pattern, "equation_id", None)
-    if equation_id == "DER-V37-MAXWELL":
-        return measure_maxwell(pattern.state(), pattern.dt)
-    if equation_id == "LIM-V37-KG":
-        return measure_klein_gordon(pattern.state(), pattern.dt)
-    if equation_id == "LIM-V37-SCH":
-        return measure_schrodinger(pattern.state(), pattern.dt)
-    if equation_id == "DER-V37-DIRAC":
-        return measure_dirac_pattern(pattern)
-    if equation_id == "DER-V37-CLOCK-POISSON":
-        return measure_inverse_radius(pattern)
-    raise ValueError(f"no registered measurement for equation_id={equation_id!r}")
+    if not isinstance(equation_id, str):
+        raise TypeError("pattern must declare a string equation_id")
+    from lfm.derivations import evaluate_derivation
+
+    return evaluate_derivation(equation_id, pattern).report
 
 
 def measure_inverse_radius(

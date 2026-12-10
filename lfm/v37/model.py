@@ -278,6 +278,7 @@ class V37Config:
     backend: Literal["auto", "cpu", "gpu"] = "auto"
     dtype: str = "complex128"
     chi0: float = CHI0
+    boundary: Literal["periodic"] = "periodic"
 
     def __post_init__(self) -> None:
         shape = self.lattice_shape
@@ -292,6 +293,10 @@ class V37Config:
             raise ValueError("dtype must be complex64 or complex128")
         if self.chi0 != CHI0:
             raise ValueError("canonical V3.7 fixes chi0 at 19")
+        if self.boundary != "periodic":
+            raise ValueError(
+                "the canonical finite implementation supports periodic boundaries only"
+            )
 
     @property
     def lattice_shape(self) -> tuple[int, int, int]:
@@ -458,12 +463,15 @@ class V37Simulation:
         observers: Mapping[str, Callable[[V37State, float], Any]] | None = None,
         sample_every: int = 1,
         sample_initial: bool = False,
+        check_finite_every: int = 1,
     ) -> RunResult:
         """Advance the canonical equations and optionally sample observers."""
         if steps < 0:
             raise ValueError("steps must be nonnegative")
         if sample_every < 1:
             raise ValueError("sample_every must be at least 1")
+        if check_finite_every < 1:
+            raise ValueError("check_finite_every must be at least 1")
         active = dict(observers or {})
         if any(not callable(observer) for observer in active.values()):
             raise TypeError("every observer must be callable")
@@ -482,6 +490,12 @@ class V37Simulation:
         for _ in range(steps):
             self.state = centered_step(self.state, self.config.dt, chi0=self.config.chi0)
             elapsed = self.state.step - initial_step
+            if elapsed % check_finite_every == 0 or elapsed == steps:
+                arrays = (self.state.psi, self.state.psi_prev, self.state.chi, self.state.chi_prev)
+                if not all(bool(self.xp.all(self.xp.isfinite(value))) for value in arrays):
+                    raise FloatingPointError(
+                        f"non-finite native state detected at step {self.state.step}"
+                    )
             if active and (elapsed % sample_every == 0 or elapsed == steps):
                 samples.append(
                     ObservationSample(

@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.2.0 - 2026-12-09
+
+### Derivation testing and reproducibility
+
+- Adds one provenance-bound registry covering all 17 equation records; the
+  three open targets are explicitly non-executable.
+- Adds positive/negative falsification controls for the five constructed
+  sectors and generic independently supplied residual tests for documented
+  consequences.
+- Adds declared multi-level refinement gates with observed-order checks.
+- Adds finite-state, phase-charge and labeled Hamiltonian-estimate diagnostics.
+- Adds safe non-pickle checkpoints and SHA-256 evidence bundles with tamper
+  verification.
+- Pins the package authority to the exact Paper 45 v40.5 source receipt while
+  explicitly leaving repository-wide authority independent.
+- Adds strict documentation deployment, worked examples, benchmark harness,
+  software-paper metadata and an independent replication protocol.
+
+### Release discipline
+
+- Adds a fail-closed release red team. PyPI publishing remains tag-triggered
+  only after quality, documentation and the 3x3 OS/Python test matrix pass.
+- Does not claim independent reproduction or broad adoption; those remain
+  external evidence requirements.
+
 ## 3.1.0 - 2026-12-09
 
 ### Canonical patterns and measurements

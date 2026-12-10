@@ -4,10 +4,12 @@ lfm-physics
 *Numerically evaluate the finite periodic LeanEinstein V3.7 action.*
 
 **lfm-physics** is a focused research library for two native complex
-three-component fields on directed C19 cubic geometry. Version 3.1 evaluates
+three-component fields on directed C19 cubic geometry. Version 3.2 evaluates
 the V3.7 action, both reciprocal accelerations, a synchronous centered update,
 constructs supported native/readout patterns, measures their registered
-equations, and retains explicit evidence status.
+equations, and retains explicit evidence status. Version 3.2 adds executable
+derivation contracts, adversarial controls, refinement gates, safe
+checkpoints, diagnostics and checksummed evidence bundles.
 
 .. code-block:: python
 
@@ -26,6 +28,8 @@ equations, and retains explicit evidence status.
 
    DERIVED_AND_LIMIT_EQUATIONS
    PATTERNS_AND_MEASUREMENTS
+   DERIVATION_TESTING
+   REPRODUCIBLE_EVIDENCE
    api
 
 .. toctree::
@@ -34,6 +38,8 @@ equations, and retains explicit evidence status.
 
    V3_7_MIGRATION_PREFLIGHT
    V3_7_SOURCE_AUDIT
+   RED_TEAM_REPORT_3_2
+   INDEPENDENT_REPLICATION
 
 Indices and tables
 ==================

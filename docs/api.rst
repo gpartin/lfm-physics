@@ -42,3 +42,27 @@ Equation records
 
 .. automodule:: lfm.equations
    :members:
+
+Derivation contracts and validation
+-----------------------------------
+
+.. automodule:: lfm.derivations
+   :members:
+
+.. automodule:: lfm.validation
+   :members:
+
+Diagnostics and artifacts
+-------------------------
+
+.. automodule:: lfm.diagnostics
+   :members:
+
+.. automodule:: lfm.artifacts
+   :members:
+
+Adversarial controls
+--------------------
+
+.. automodule:: lfm.redteam
+   :members:

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "framework": "Paper 45 v40.5 / LeanEinstein V3.7",
+  "source_repository": "https://github.com/gpartin/LeanEinsteinDerivation",
+  "source_commit": "0461f772027a5b649c927b3c752bef2b288c8270",
+  "constants": {"chi0": 19, "B": 1, "kappa": 19},
+  "fields": {"Psi": "complex C3", "chi": "complex C3"},
+  "geometry": {"stencil": "C19", "face_weight": 2, "edge_weight": 1, "directed_neighbors": 18},
+  "potential_terms": ["sextic chi density well", "Psi-chi density coupling", "Psi quartic", "directed C19 area", "directed C19 chi spring"],
+  "update": "synchronous centered two-layer",
+  "source_sha256": {
+    "LeanEinstein/FlatClockAction.lean": "9443a85b648a9212fbd042a86979ca601c0dd54cee7eadf09a1c4c38b36130c6",
+    "LeanEinstein/FlatClockFoundation.lean": "5afe805c731b0d8c68a9ebbd1584c008cc6426e4c4174b8ee9c5b184e25fbec4",
+    "LeanEinstein/FlatClockShared.lean": "dbc59f977da8b448258691422f11c84e7a7f4debf6336380f73b478a9c013659",
+    "LeanEinstein/ChiSpatialVariation.lean": "8255e1c34128c6fed9e855d070a2256f9abb0cc56db298827b197704cc6b7732"
+  }
+}
