@@ -145,6 +145,7 @@ def test_canonical_config_rejects_parameter_drift() -> None:
         V37Config(chi0=18.0)
 
 
+@pytest.mark.gpu
 def test_gpu_matches_cpu_when_available() -> None:
     cp = pytest.importorskip("cupy")
     try:

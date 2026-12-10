@@ -4,16 +4,19 @@ lfm-physics
 *Numerically evaluate the finite periodic LeanEinstein V3.7 action.*
 
 **lfm-physics** is a focused research library for two native complex
-three-component fields on directed C19 cubic geometry. Version 3.0 evaluates
+three-component fields on directed C19 cubic geometry. Version 3.1 evaluates
 the V3.7 action, both reciprocal accelerations, a synchronous centered update,
-and the supported equation hierarchy with explicit evidence status.
+constructs supported native/readout patterns, measures their registered
+equations, and retains explicit evidence status.
 
 .. code-block:: python
 
    import lfm
 
-   sim = lfm.V37Simulation(lfm.V37Config(grid_size=16, dt=0.005))
-   sim.run(100)
+   wave = lfm.maxwell_light_wave(16, mode_number=4)
+   sim = lfm.Simulation(lfm.SimulationConfig(grid_size=16, dt=wave.dt))
+   sim.load_pattern(wave)
+   result = sim.run(100, observers={"maxwell": lfm.maxwell_observer()}, sample_every=10)
    psi, chi = sim.fields()
    print(sim.energy())
 
@@ -22,6 +25,7 @@ and the supported equation hierarchy with explicit evidence status.
    :caption: Equations and API
 
    DERIVED_AND_LIMIT_EQUATIONS
+   PATTERNS_AND_MEASUREMENTS
    api
 
 .. toctree::
