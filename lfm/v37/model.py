@@ -11,9 +11,12 @@ both orientations of each physical bond occur in the action.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import numpy as np
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
 
 CHI0: float = 19.0
 B: float = 1.0
@@ -48,7 +51,7 @@ def _array_module(value: Any):
     """Return NumPy or CuPy without requiring CuPy for CPU installations."""
     module = type(value).__module__.split(".", 1)[0]
     if module == "cupy":  # pragma: no cover - exercised by optional GPU tests
-        import cupy as cp
+        import cupy as cp  # type: ignore[import-untyped]
 
         return cp
     return np
@@ -270,15 +273,16 @@ def centered_step(state: V37State, dt: float, *, chi0: float = CHI0) -> V37State
 class V37Config:
     """Numerical configuration for the finite periodic V3.7 system."""
 
-    grid_size: int = 16
+    grid_size: int | tuple[int, int, int] = 16
     dt: float = 0.005
     backend: Literal["auto", "cpu", "gpu"] = "auto"
     dtype: str = "complex128"
     chi0: float = CHI0
 
     def __post_init__(self) -> None:
-        if self.grid_size < 2:
-            raise ValueError("grid_size must be at least 2")
+        shape = self.lattice_shape
+        if any(size < 2 for size in shape):
+            raise ValueError("every lattice dimension must be at least 2")
         if not np.isfinite(self.dt) or self.dt <= 0.0:
             raise ValueError("dt must be finite and positive")
         if self.backend not in ("auto", "cpu", "gpu"):
@@ -289,12 +293,39 @@ class V37Config:
         if self.chi0 != CHI0:
             raise ValueError("canonical V3.7 fixes chi0 at 19")
 
+    @property
+    def lattice_shape(self) -> tuple[int, int, int]:
+        """Resolved three-dimensional lattice shape."""
+        if isinstance(self.grid_size, int):
+            return (self.grid_size,) * 3
+        if len(self.grid_size) != 3 or any(not isinstance(size, int) for size in self.grid_size):
+            raise ValueError("grid_size must be an integer or a three-integer tuple")
+        x, y, z = self.grid_size
+        return (x, y, z)
+
+
+@dataclass(frozen=True)
+class ObservationSample:
+    """Named observer results sampled from one committed layer."""
+
+    step: int
+    values: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class RunResult:
+    """Summary returned by a native simulation run."""
+
+    initial_step: int
+    final_step: int
+    samples: tuple[ObservationSample, ...]
+
 
 def _select_backend(name: str):
     if name == "cpu":
         return np
     try:  # pragma: no cover - depends on optional GPU installation
-        import cupy as cp
+        import cupy as cp  # type: ignore[import-untyped]
 
         if cp.cuda.runtime.getDeviceCount() > 0:
             return cp
@@ -312,7 +343,7 @@ class V37Simulation:
     def __init__(self, config: V37Config | None = None) -> None:
         self.config = config or V37Config()
         self.xp = _select_backend(self.config.backend)
-        shape = (3,) + (self.config.grid_size,) * 3
+        shape = (3,) + self.config.lattice_shape
         dtype = self.xp.dtype(self.config.dtype)
         psi = self.xp.zeros(shape, dtype=dtype)
         chi = self.xp.zeros(shape, dtype=dtype)
@@ -340,7 +371,7 @@ class V37Simulation:
         psi_now = self.xp.asarray(psi, dtype=self.config.dtype)
         chi_now = self.xp.asarray(chi, dtype=self.config.dtype)
         _validate_pair(psi_now, chi_now)
-        expected = (3,) + (self.config.grid_size,) * 3
+        expected = (3,) + self.config.lattice_shape
         if psi_now.shape != expected:
             raise ValueError(f"fields must have shape {expected}, got {psi_now.shape}")
         psi_v = (
@@ -365,11 +396,103 @@ class V37Simulation:
             chi_prev=chi_prev,
         )
 
-    def run(self, steps: int) -> None:
+    def set_layers(self, psi: Any, psi_prev: Any, chi: Any, chi_prev: Any) -> None:
+        """Set exact current and previous committed layers without reconstruction."""
+        state = V37State(
+            psi=self.xp.asarray(psi, dtype=self.config.dtype),
+            psi_prev=self.xp.asarray(psi_prev, dtype=self.config.dtype),
+            chi=self.xp.asarray(chi, dtype=self.config.dtype),
+            chi_prev=self.xp.asarray(chi_prev, dtype=self.config.dtype),
+        )
+        expected = (3,) + self.config.lattice_shape
+        if state.psi.shape != expected:
+            raise ValueError(f"fields must have shape {expected}, got {state.psi.shape}")
+        self.state = V37State(
+            psi=state.psi.copy(),
+            psi_prev=state.psi_prev.copy(),
+            chi=state.chi.copy(),
+            chi_prev=state.chi_prev.copy(),
+        )
+
+    def load_pattern(self, pattern: Any) -> None:
+        """Replace the lattice with a complete canonical ``LatticePattern``."""
+        if not hasattr(pattern, "dt") or not hasattr(pattern, "state"):
+            raise TypeError("pattern must be a canonical LatticePattern")
+        if not np.isclose(float(pattern.dt), self.config.dt, rtol=0.0, atol=1.0e-15):
+            raise ValueError("pattern dt must equal the simulation dt")
+        prepared = pattern.state()
+        self.set_layers(prepared.psi, prepared.psi_prev, prepared.chi, prepared.chi_prev)
+
+    def place(self, pattern: Any, *, mode: Literal["replace", "add"] = "replace") -> None:
+        """Place a canonical pattern on the lattice.
+
+        Exact nonlinear patterns such as the Maxwell carrier require
+        ``mode='replace'``.  Tangent patterns may be added as perturbations of
+        an existing state.
+        """
+        if mode == "replace":
+            self.load_pattern(pattern)
+            return
+        if mode != "add":
+            raise ValueError("mode must be 'replace' or 'add'")
+        if not getattr(pattern, "additive", False):
+            raise ValueError("this exact pattern cannot be additively superposed")
+        if not np.isclose(float(pattern.dt), self.config.dt, rtol=0.0, atol=1.0e-15):
+            raise ValueError("pattern dt must equal the simulation dt")
+        prepared = pattern.state()
+        vacuum_psi = self.xp.zeros_like(self.state.psi)
+        vacuum_chi = self.xp.zeros_like(self.state.chi)
+        vacuum_chi[0] = self.config.chi0
+        self.state = V37State(
+            psi=self.state.psi + self.xp.asarray(prepared.psi) - vacuum_psi,
+            psi_prev=self.state.psi_prev + self.xp.asarray(prepared.psi_prev) - vacuum_psi,
+            chi=self.state.chi + self.xp.asarray(prepared.chi) - vacuum_chi,
+            chi_prev=self.state.chi_prev + self.xp.asarray(prepared.chi_prev) - vacuum_chi,
+            step=self.state.step,
+        )
+
+    def run(
+        self,
+        steps: int,
+        *,
+        observers: Mapping[str, Callable[[V37State, float], Any]] | None = None,
+        sample_every: int = 1,
+        sample_initial: bool = False,
+    ) -> RunResult:
+        """Advance the canonical equations and optionally sample observers."""
         if steps < 0:
             raise ValueError("steps must be nonnegative")
+        if sample_every < 1:
+            raise ValueError("sample_every must be at least 1")
+        active = dict(observers or {})
+        if any(not callable(observer) for observer in active.values()):
+            raise TypeError("every observer must be callable")
+        initial_step = self.state.step
+        samples: list[ObservationSample] = []
+        if active and sample_initial:
+            samples.append(
+                ObservationSample(
+                    self.state.step,
+                    {
+                        name: observer(self.state, self.config.dt)
+                        for name, observer in active.items()
+                    },
+                )
+            )
         for _ in range(steps):
             self.state = centered_step(self.state, self.config.dt, chi0=self.config.chi0)
+            elapsed = self.state.step - initial_step
+            if active and (elapsed % sample_every == 0 or elapsed == steps):
+                samples.append(
+                    ObservationSample(
+                        self.state.step,
+                        {
+                            name: observer(self.state, self.config.dt)
+                            for name, observer in active.items()
+                        },
+                    )
+                )
+        return RunResult(initial_step, self.state.step, tuple(samples))
 
     def fields(self) -> tuple[np.ndarray, np.ndarray]:
         """Return CPU copies of current Psi and chi."""

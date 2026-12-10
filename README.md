@@ -14,9 +14,10 @@ Psi_i(t), chi_i(t) in C^3.
 ```
 
 The package contains only this current action, its reciprocal governing
-equations, the synchronous centered update, and equation readouts supported by
-the current Lean and Paper 45 derivations. It contains no scalar-chi engine,
-historical GOV API, particle catalog, fitted force, or compatibility layer.
+equations, the synchronous centered update, canonical pattern constructors,
+and equation measurements supported by the current Lean and Paper 45
+derivations. It contains no scalar-chi engine, historical GOV API, particle
+catalog, fitted force, or compatibility layer.
 
 This is a mathematical research library. Its scoped continuum results do not
 by themselves establish a localized electron, interacting charge, universal
@@ -51,6 +52,59 @@ print(sim.energy())
 
 The empty periodic vacuum is `Psi = 0`, `chi = (19, 0, 0)`. Both fields have
 shape `(3, nx, ny, nz)` and a complex dtype.
+
+## Construct, measure, and run a light wave
+
+```python
+import lfm
+
+wave = lfm.maxwell_light_wave(
+    32,
+    mode_number=8,
+    handedness="right",
+)
+
+initial = lfm.measure_maxwell(wave.state(), wave.dt)
+print(initial.matches_selected_sector)
+
+sim = lfm.Simulation(
+    lfm.SimulationConfig(grid_size=wave.shape, dt=wave.dt, backend="cpu")
+)
+sim.load_pattern(wave)
+result = sim.run(
+    100,
+    sample_every=10,
+    sample_initial=True,
+    observers={"maxwell": lfm.maxwell_observer()},
+)
+```
+
+The constructor supplies both committed layers and uses the exact finite
+lattice dispersion. The analyzer derives its `E` and `B` readouts from native
+`chi` differences and measures the selected axial circular source-free
+Maxwell sector. It does not accept caller-supplied `E` or `B` arrays.
+
+## Other pattern APIs
+
+```python
+kg = lfm.klein_gordon_mode(32, (1, 0, 0))
+kg_report = lfm.measure_klein_gordon(kg.state(), kg.dt)
+
+sch = lfm.schrodinger_envelope_mode(32, (1, 0, 0))
+sch_report = lfm.measure_schrodinger(sch.state(), sch.dt)
+
+dirac = lfm.dirac_plane_wave(16, (1, 0, 0))
+dirac_report = lfm.measure_dirac_pattern(dirac)
+
+green = lfm.inverse_radius_pattern(64, response_coefficient=2.5)
+green_report = lfm.measure_inverse_radius(green)
+```
+
+The inverse-radius constructor is the finite-periodic C19 Green readout. It
+separately reports the exact discrete Poisson residual and the continuum
+`1/r` coefficient. It is a weak clock-dent result, not a derived `1/r^2`
+force law. See
+[`docs/PATTERNS_AND_MEASUREMENTS.md`](docs/PATTERNS_AND_MEASUREMENTS.md).
 
 ## Native action
 

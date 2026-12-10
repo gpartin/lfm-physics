@@ -71,3 +71,23 @@ These checks establish a faithful finite-lattice transcription and numerical
 contracts for the scoped equations. Proof status comes from the cited Lean
 repositories, not from the Python tests. Open physical interpretations remain
 explicitly open in the equation registry.
+
+## Version 3.1 pattern and measurement layer
+
+The pattern API adds no force or evolution term. `LatticePattern` stores the
+two committed native layers required by the centered recurrence, and
+`V37Simulation.load_pattern` copies those layers into the same canonical
+state evolved by `centered_step`.
+
+The exact circular Maxwell constructor transcribes `Corkscrew.history` and
+the action-derived centered dispersion. Its analyzer constructs staggered
+electric and magnetic observations from native `chi` differences and uses
+canonical forecast layers to evaluate the lattice Gauss, Faraday, and Ampere
+residuals. It rejects zero-field vacuum as inapplicable.
+
+The KG and Schrodinger constructors are explicitly selected-transverse
+tangent patterns. The Dirac constructor is explicitly a four-component
+readout and cannot be loaded as native nonlinear particle state. The
+inverse-radius constructor is the mean-zero finite-periodic C19 Green solve;
+its report separates exact discrete Poisson closure from the continuum `1/r`
+tail and does not label the result as a force.

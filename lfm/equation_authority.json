@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "package_version": "3.0.0",
+  "package_version": "3.1.0",
   "native_action": {
     "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
     "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
@@ -25,5 +25,12 @@
   "documented_consequences": {
     "source": "Paper 45 V40.5 limit-equation hierarchy",
     "status": "derived consequences with explicit regularity or closure assumptions; not separate Lean gates"
+  },
+  "pattern_measurement_api": {
+    "version": "3.1.0",
+    "native_maxwell_source": "LeanEinstein/Corkscrew.lean and LeanEinstein/Stage2/CorkscrewMaxwell.lean",
+    "kg_source": "KleinGordonFormal/Core/KleinGordon002ScalarTangent.lean and KleinGordon003LatticeDispersion.lean",
+    "inverse_radius_source": "LeanEinstein/Stage2/C19Green.lean and PointSource.lean",
+    "claim_boundary": "Constructors and residual measurements preserve the registered sector scope and add no evolution law."
   }
 }
