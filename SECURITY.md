@@ -1,21 +1,15 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported version
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.3.x   | :white_check_mark: |
-| < 0.3   | :x:                |
+Only the latest 3.x release is supported.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you discover a security vulnerability, please report it responsibly:
+Do not open a public issue for a suspected vulnerability. Email the
+maintainer with the affected version, a minimal reproduction, and the likely
+impact, and allow reasonable time for a fix before disclosure.
 
-1. **Do not** open a public issue.
-2. Email the maintainer directly with details.
-3. Allow reasonable time for a fix before public disclosure.
-
-lfm-physics is a scientific simulation library with no network services,
-authentication, or user data handling.  Security concerns are limited to
-arbitrary code execution via pickle/eval (we use only numpy `.npz` for
-checkpoints, which is safe).
+The package has no network service, authentication layer, checkpoint loader,
+or arbitrary-code deserializer. Its optional CuPy dependency executes the same
+array formulas as NumPy on a local device.

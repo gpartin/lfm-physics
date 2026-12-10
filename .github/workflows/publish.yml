@@ -83,7 +83,7 @@ jobs:
       - name: Build package
         run: python -m build
 
-      - name: Check distributions and V3.7 authority payload
+      - name: Check distributions and authority payloads
         shell: python
         run: |
           import glob
@@ -91,8 +91,13 @@ jobs:
 
           wheel, = glob.glob("dist/*.whl")
           with zipfile.ZipFile(wheel) as archive:
-              if "lfm/v37/authority.json" not in archive.namelist():
-                  raise SystemExit("wheel is missing lfm/v37/authority.json")
+              required = {
+                  "lfm/v37/authority.json",
+                  "lfm/equation_authority.json",
+              }
+              missing = required.difference(archive.namelist())
+              if missing:
+                  raise SystemExit(f"wheel is missing authority payloads: {sorted(missing)}")
 
       - name: Validate package metadata
         run: python -m twine check dist/*

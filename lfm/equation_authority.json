@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "package_version": "3.0.0",
+  "native_action": {
+    "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
+    "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
+    "file": "LeanEinstein/V37Substrate.lean",
+    "sha256": "c8739d42b41dc9338ef4e35a20435a923826419d6c0af2d622171b71e6eafcdc"
+  },
+  "klein_gordon_schrodinger": {
+    "repository": "https://github.com/gpartin/LeanKleinGordonDerivation",
+    "commit": "9a769ff129d309da3a17566e6c6fa27107341612",
+    "stage_10_file": "KleinGordonFormal/Core/KleinGordon010Certificate.lean",
+    "stage_10_sha256": "f3ddb838e6bb2c687d7adb6a1005d2d1744227354ba12c48c56f53f9ed50064f",
+    "stage_14_file": "KleinGordonFormal/Core/KleinGordon014EvolutionConvergence.lean",
+    "stage_14_sha256": "813f7fa9734536896e7893f126a438fb4b8684adf4d9f965679298c9b82ecfec"
+  },
+  "three_scoped_sectors": {
+    "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
+    "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
+    "file": "LeanEinstein/Stage2/ThreeSectors.lean",
+    "sha256": "cc733454536216820ab400680311c6a35dceabda8ecfc40cc28cf9abc4dc255f",
+    "lean_dirac_dependency_commit": "b9a928a71746a23a154c91f3211110e12fe18a22"
+  },
+  "documented_consequences": {
+    "source": "Paper 45 V40.5 limit-equation hierarchy",
+    "status": "derived consequences with explicit regularity or closure assumptions; not separate Lean gates"
+  }
+}

@@ -1,10 +1,10 @@
-# V3.7 migration red-team preflight
+# V3.7 release red-team preflight
 
 ## Requested finish line
 
-Release a new major version of `lfm-physics` whose documented canonical
-research API implements the LeanEinstein V3.7 finite periodic action and its
-two synchronous centered field equations.
+Release a focused `lfm-physics` package whose complete public API implements
+the LeanEinstein V3.7 finite periodic action, its two synchronous centered
+field equations, and only the derived readouts supported by current evidence.
 
 ## Required pass gates
 
@@ -21,9 +21,12 @@ two synchronous centered field equations.
    neighbors of weight 1, including both directed orientations.
 7. CPU tests pass. GPU parity is tested when CuPy and a CUDA device are
    available; its absence is reported rather than treated as CPU evidence.
-8. The wheel contains the implementation, source-authority record, type
-   marker, and user documentation, and installs in a clean environment.
-9. The pre-existing test suite remains green for the retained legacy API.
+8. The wheel contains both implementations, both source-authority records,
+   the type marker, and user documentation, and installs cleanly.
+9. Every derived equation is registered as Lean-verified, a documented
+   consequence, conditional closure, or open.
+10. No historical scalar-chi engine, compatibility API, particle catalog,
+    or historical example enters the wheel or source distribution.
 
 ## Disallowed live mechanisms
 
@@ -33,7 +36,7 @@ two synchronous centered field equations.
 - A fitted wave-speed, force, damping, projection, normalization, clipping,
   source, particle track, or post-step correction.
 - In-place site updates or an independently updated third field.
-- Relabeling old examples, evidence, or tests as V3.7 results.
+- A historical equation, example, evidence bundle, or compatibility API.
 
 ## Planned live mechanisms
 
@@ -42,12 +45,13 @@ two synchronous centered field equations.
 - The two action-derived accelerations in compact complex notation.
 - A synchronous two-layer centered update.
 - Optional NumPy or CuPy array execution of the same formulas.
+- Residual and symbol helpers for the scoped KG, Schrodinger, Madelung,
+  Hamilton-Jacobi, Liouville, free Dirac, Maxwell-wave, and weak-clock results.
 
 ## Claim boundary
 
-Passing this migration establishes that the package evaluates and advances
-the finite periodic V3.7 action as documented. It does not establish continuum
-closure, a physical electron, Maxwell theory, gravity, Standard Model
-parameters, SI calibration, or transfer of results obtained with older
-equations. The pre-V3.7 engine remains available only as a historical legacy
-API.
+Passing this release establishes that the package evaluates and advances the
+finite periodic V3.7 action and faithfully exposes the listed scoped equation
+readouts. It does not establish a localized physical electron, general sourced
+Maxwell theory, Einstein closure, Navier-Stokes, Standard Model parameters, SI
+calibration, or arbitrary nonlinear continuum convergence.

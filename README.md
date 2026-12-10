@@ -5,23 +5,23 @@
 [![Python 3.10 | 3.11 | 3.12](https://img.shields.io/pypi/pyversions/lfm-physics)](https://pypi.org/project/lfm-physics/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-`lfm-physics` 2.0 implements the finite periodic **LeanEinstein V3.7**
-research action. Each cubic-lattice site carries two native complex
-three-component fields,
+`lfm-physics` is a focused numerical implementation of the LeanEinstein V3.7
+research action. Every lattice site stores two native complex three-component
+fields,
 
 ```text
 Psi_i(t), chi_i(t) in C^3.
 ```
 
-The package evaluates their reciprocal action, both governing accelerations,
-and their synchronous centered two-layer update. The implementation is a
-research tool, not evidence by itself for a physical electron, Maxwell theory,
-gravity, the Standard Model, or a continuum description of nature.
+The package contains only this current action, its reciprocal governing
+equations, the synchronous centered update, and equation readouts supported by
+the current Lean and Paper 45 derivations. It contains no scalar-chi engine,
+historical GOV API, particle catalog, fitted force, or compatibility layer.
 
-The exact source authority is recorded in
-[`lfm/v37/authority.json`](lfm/v37/authority.json). Package 1.x's scalar-chi
-solver remains available for historical reproduction through `lfm.legacy`,
-but it is not the V3.7 implementation.
+This is a mathematical research library. Its scoped continuum results do not
+by themselves establish a localized electron, interacting charge, universal
+Maxwell theory, Einstein gravity, Navier-Stokes, SI calibration, or a model of
+nature.
 
 ## Install
 
@@ -29,13 +29,13 @@ but it is not the V3.7 implementation.
 pip install lfm-physics
 ```
 
-Optional CUDA execution uses CuPy:
+Optional CuPy execution:
 
 ```bash
 pip install "lfm-physics[gpu-cuda12x]"
 ```
 
-## Quick start
+## Native V3.7 simulation
 
 ```python
 import lfm
@@ -43,34 +43,16 @@ import lfm
 sim = lfm.V37Simulation(
     lfm.V37Config(grid_size=16, dt=0.005, backend="auto")
 )
-
-# Empty periodic V3.7 vacuum: Psi = 0, chi = (19, 0, 0).
 sim.run(100)
-psi, chi = sim.fields()       # both have shape (3, 16, 16, 16)
-print(sim.backend_name)
+psi, chi = sim.fields()
+print(psi.shape, chi.shape)
 print(sim.energy())
 ```
 
-To prepare a nonzero state and velocity, use `set_fields`. The previous layer
-is constructed consistently for the centered update:
+The empty periodic vacuum is `Psi = 0`, `chi = (19, 0, 0)`. Both fields have
+shape `(3, nx, ny, nz)` and a complex dtype.
 
-```python
-import numpy as np
-from lfm.v37 import CHI0
-
-n = 8
-shape = (3, n, n, n)
-psi = np.zeros(shape, dtype=np.complex128)
-chi = np.zeros(shape, dtype=np.complex128)
-chi[0] = CHI0
-psi[1, n // 2, n // 2, n // 2] = 1.0e-3j
-
-sim = lfm.V37Simulation(lfm.V37Config(grid_size=n, dt=0.001))
-sim.set_fields(psi, chi)
-sim.run(10)
-```
-
-## V3.7 action
+## Native action
 
 Define
 
@@ -80,10 +62,9 @@ rhoChi_i = chi_i^dagger chi_i
 W_i      = chi_i cross Psi_i
 ```
 
-with `chi0 = 19`, `B = 1`, and `kappa = 19`. C19 contains six face
-neighbors of weight 2 and twelve edge neighbors of weight 1. All 18 directed
-neighbors occur at every site, so both orientations of each physical bond are
-included.
+with `chi0 = 19`, `B = 1`, and `kappa = 19`. C19 has six face neighbors of
+weight 2 and twelve edge neighbors of weight 1. The action sums all 18
+directed neighbors at every site.
 
 ```text
 L = T - U
@@ -109,11 +90,7 @@ U = U_local + U_area + U_chi_spring
 H = T + U
 ```
 
-The Python API uses the standard three-vector cross product, the Hodge dual
-of Lean's `(01, 02, 12)` exterior-area coordinate order. This is a signed
-permutation and therefore preserves every norm and difference in the action.
-
-## Governing equations
+## Native governing equations
 
 Define
 
@@ -138,52 +115,44 @@ d_t^2 chi_i =
     -2 H_i
 ```
 
-The factors of two in the bond forces are tied to directed bond counting. An
-undirected implementation needs the equivalent normalization rather than
-copying these factors onto a differently counted energy.
-
-The synchronous centered update is
+The centered update is synchronous:
 
 ```text
 q_i^(m+1) = 2 q_i^m - q_i^(m-1) + dt^2 a_i(q^m),
 q = (Psi, chi).
 ```
 
-Both accelerations read the same committed current layer. The implementation
-then constructs private next arrays and commits both fields together. It adds
-no Laplacian replacement, damping, projection, clipping, held background,
-source, particle track, or post-step correction.
+## Supported equation hierarchy
 
-## Direct action API
+The API exposes every currently supported equation with a machine-readable
+status in `lfm.ALL_EQUATIONS`.
 
-```python
-from lfm.v37 import accelerations, composites, potential_energy
+| Equation | Status | Scope |
+|---|---|---|
+| Exact centered C19 dispersion | Lean-verified | Selected transverse linearized branch |
+| Free Klein-Gordon | Lean-verified | Normalized long-wave readout |
+| Free Schrodinger | Lean-verified | Positive-frequency slow envelope |
+| Madelung continuity and quantum Hamilton-Jacobi/Euler | Derived consequence | Exact rewrite away from zeros |
+| Hamilton-Jacobi and free Newtonian characteristics | Derived consequence | Controlled semiclassical family; no force |
+| Free Liouville and moment hierarchy | Derived consequence | Collisionless transport |
+| Pressureless Euler | Conditional closure | Monokinetic single stream only |
+| Free Dirac | Lean-verified | Linearized uniform-vacuum transverse sector |
+| Source-free Maxwell | Lean-verified | Approved four-face circular wave along one axis |
+| Weak clock Poisson law | Lean-verified | Selected rotating populated weak-source family |
+| Sourced Newtonian force, Einstein, Navier-Stokes | Open | Required dynamics are not derived |
 
-c = composites(psi, chi)
-a = accelerations(psi, chi)
-u = potential_energy(psi, chi)
-
-print(c.rho_psi, c.rho_chi)
-print(u.local, u.area, u.chi_spring, u.total)
-print(a.psi.shape, a.chi.shape)
-```
-
-The test suite checks the compact accelerations against independent centered
-finite differences of the full action in arbitrary real and imaginary field
-directions.
-
-## Historical package 1.x API
-
-The former scalar-chi, Laplacian-based API and its examples are retained only
-to reproduce old package results:
+The exact formulas, assumptions, and evidence boundaries are in
+[`docs/DERIVED_AND_LIMIT_EQUATIONS.md`](docs/DERIVED_AND_LIMIT_EQUATIONS.md).
 
 ```python
-from lfm.legacy import Simulation, SimulationConfig
-```
+import lfm
 
-Those classes do not implement V3.7. Existing source imports such as
-`from lfm import Simulation` remain temporarily available for compatibility,
-but new work should use `V37Simulation` and `V37Config`.
+print(lfm.klein_gordon_omega_squared([0.1, 0.0, 0.0]))
+print(lfm.schrodinger_frequency([0.1, 0.0, 0.0]))
+
+for equation in lfm.ALL_EQUATIONS:
+    print(equation.identifier, equation.status, equation.equation)
+```
 
 ## Development
 
@@ -192,14 +161,14 @@ git clone https://github.com/gpartin/lfm-physics.git
 cd lfm-physics
 python -m pip install -e ".[dev]"
 python -m pytest
-ruff check .
-ruff format --check .
+ruff check lfm tests
+ruff format --check lfm tests
+mypy lfm --ignore-missing-imports --no-error-summary
 ```
 
-The V3.7 migration contract and claim boundary are recorded in
-[`docs/V3_7_MIGRATION_PREFLIGHT.md`](docs/V3_7_MIGRATION_PREFLIGHT.md).
-The line-by-line source mapping and exterior-basis conversion are recorded in
-[`docs/V3_7_SOURCE_AUDIT.md`](docs/V3_7_SOURCE_AUDIT.md).
+Source commits and SHA-256 receipts are packaged in
+[`lfm/v37/authority.json`](lfm/v37/authority.json) and
+[`lfm/equation_authority.json`](lfm/equation_authority.json).
 
 ## License and citation
 

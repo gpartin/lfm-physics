@@ -1,12 +1,12 @@
 ---
 name: Feature Request
-about: Suggest a new physics module or enhancement
+about: Suggest a V3.7 action, equation-readout, or tooling enhancement
 title: "[FEATURE] "
 labels: enhancement
 assignees: ""
 ---
 
-**What physics / feature is missing?**
+**What current-framework feature is missing?**
 Describe the capability you need.
 
 **Use case**
@@ -20,5 +20,6 @@ import lfm
 result = lfm.some_new_function(...)
 ```
 
-**References**
-Links to relevant LFM papers, equations, or external references.
+**Evidence status and references**
+State whether the request is native, Lean-verified, a derived consequence, a
+conditional closure, or open. Link the exact proof or derivation source.

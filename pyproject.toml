@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfm-physics"
-version = "2.0.0"
-description = "V3.7 Lattice Field Medium action and numerical research library"
+version = "3.0.0"
+description = "Lean-backed V3.7 Lattice Field Medium action and equation library"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -26,34 +26,30 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=1.24",
-    "scipy>=1.10",
 ]
 
 [project.optional-dependencies]
-# GPU accelerated backends — pick the one matching your CUDA/ROCm installation
-gpu = ["cupy-cuda12x>=12.0"]        # alias for gpu-cuda12x (default)
+# GPU array execution; select the package matching the local runtime.
+gpu = ["cupy-cuda12x>=12.0"]
 gpu-cuda12x = ["cupy-cuda12x>=12.0"]
 gpu-cuda11x = ["cupy-cuda11x>=11.0"]
 gpu-rocm = ["cupy-rocm-5-0>=12.0"]
-viz = ["matplotlib>=3.7"]
-all = ["cupy-cuda12x>=12.0", "matplotlib>=3.7"]
+all = ["cupy-cuda12x>=12.0"]
 dev = [
-    "matplotlib>=3.7",
+    "build>=1.2",
+    "mypy>=1.10",
     "pre-commit>=3.7",
     "pytest>=7.0",
     "pytest-cov>=4.0",
     "pytest-timeout>=0.5",
     "ruff>=0.4",
-    "requests>=2.28",
+    "twine>=5.0",
 ]
 docs = [
     "sphinx>=7.0",
     "furo>=2024.1",
     "sphinx-autodoc-typehints>=1.24",
     "myst-parser>=2.0",
-]
-benchmark = [
-    "pytest-benchmark>=4.0",
 ]
 
 [project.urls]
@@ -74,8 +70,6 @@ testpaths = ["tests"]
 addopts = "-v --tb=short"
 markers = [
     "gpu: requires NVIDIA GPU with CuPy installed (skipped in CPU-only CI)",
-    "slow: long-running tests (e.g. full 69-particle sweep)",
-    "validation: particle-validation test suite (Phase 1+)",
 ]
 
 [tool.ruff]
@@ -86,16 +80,8 @@ line-length = 100
 select = ["E", "F", "I", "W", "UP", "B", "SIM", "PIE", "TCH"]
 ignore = ["B008", "B904"]
 
-[tool.ruff.lint.per-file-ignores]
-# CUDA C kernel strings — lines inherently long
-"lfm/core/backends/kernel_source.py" = ["E501"]
-
 [tool.coverage.run]
 source = ["lfm"]
-omit = [
-    "lfm/viz/*",
-    "lfm/core/backends/kernel_source.py",
-]
 
 [tool.coverage.report]
 exclude_lines = [
