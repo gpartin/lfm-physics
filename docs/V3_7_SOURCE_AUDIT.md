@@ -45,8 +45,29 @@ bond. Separate tests cover C19 enumeration, the exact vacuum, synchronous
 buffer semantics, centered reversibility, field shape, and optional CPU/GPU
 parity.
 
+## Derived-equation sources
+
+- Klein-Gordon and Schrodinger: `LeanKleinGordonDerivation` commit
+  `9a769ff129d309da3a17566e6c6fa27107341612`.
+- Free Dirac, selected source-free Maxwell wave, and weak clock Poisson family:
+  `LeanEinsteinDerivation` commit
+  `04d1a57326b30c368095cc8e95f18757ae48890e`.
+- Pinned free-Dirac dependency:
+  `b9a928a71746a23a154c91f3211110e12fe18a22`.
+- Madelung, Hamilton-Jacobi, Liouville, moment, and conditional pressureless
+  Euler equations: documented consequences of the proved Schrodinger envelope
+  with the assumptions in `DERIVED_AND_LIMIT_EQUATIONS.md`.
+
+Exact hashes for the selected proof certificates are packaged in
+`lfm/equation_authority.json`. `tests/test_limits.py` checks the C19 symbol,
+exact centered dispersion, KG/Schrodinger coefficients, Lean remainder bound,
+and transport coefficients. `tests/test_derived.py` checks the Clifford
+relations, Dirac-to-KG square, rest-mode residual, Maxwell residual, and weak
+clock normalization.
+
 ## Claim boundary
 
-These checks establish a faithful finite-lattice numerical transcription of
-the reviewed action. They are not a proof of a continuum limit or of any
-proposed physical interpretation.
+These checks establish a faithful finite-lattice transcription and numerical
+contracts for the scoped equations. Proof status comes from the cited Lean
+repositories, not from the Python tests. Open physical interpretations remain
+explicitly open in the equation registry.

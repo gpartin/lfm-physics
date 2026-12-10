@@ -1,18 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "lfm-physics: LeanEinstein V3.7 Lattice Field Medium Research Library"
+title: "lfm-physics: Lean-Backed V3.7 Action and Equation Library"
 abstract: >
   A Python research library implementing the finite periodic LeanEinstein
   V3.7 action for two native complex three-component fields on directed C19
-  cubic geometry, including both action-derived accelerations and their
-  synchronous centered update.
+  cubic geometry, including reciprocal accelerations, centered evolution, and
+  scoped Lean-backed continuum and sector readouts.
 authors:
   - family-names: Partin
     given-names: Greg D.
     email: gpartin@gmail.com
     orcid: "https://orcid.org/0009-0004-0327-6528"
-version: "2.0.0"
+version: "3.0.0"
 date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/gpartin/lfm-physics"
@@ -27,12 +27,12 @@ keywords:
   - C19-geometry
 preferred-citation:
   type: software
-  title: "lfm-physics: LeanEinstein V3.7 Lattice Field Medium Research Library"
+  title: "lfm-physics: Lean-Backed V3.7 Action and Equation Library"
   authors:
     - family-names: Partin
       given-names: Greg D.
       orcid: "https://orcid.org/0009-0004-0327-6528"
-  version: "2.0.0"
+  version: "3.0.0"
   date-released: 2026-12-09
   license: MIT
   repository-code: "https://github.com/gpartin/lfm-physics"

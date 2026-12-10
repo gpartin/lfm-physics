@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.abspath(".."))
 project = "lfm-physics"
 copyright = "2026, Greg D. Partin"
 author = "Greg D. Partin"
-release = "2.0.0"
-version = "2.0"
+release = "3.0.0"
+version = "3.0"
 
 # -- General configuration ---------------------------------------------------
 
@@ -26,24 +26,7 @@ extensions = [
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = [
-    "_build",
-    "Thumbs.db",
-    ".DS_Store",
-    "PARTICLE_MOTION.md",
-    "examples.md",
-    "primer.md",
-    "troubleshooting.md",
-    "api/analysis.rst",
-    "api/config.rst",
-    "api/constants.rst",
-    "api/core.rst",
-    "api/fields.rst",
-    "api/io.rst",
-    "api/simulation.rst",
-    "api/units.rst",
-    "api/viz.rst",
-]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 # -- Options for HTML output -------------------------------------------------
 

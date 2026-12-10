@@ -3,11 +3,10 @@ lfm-physics
 
 *Numerically evaluate the finite periodic LeanEinstein V3.7 action.*
 
-**lfm-physics** is a research library for two native complex three-component
-fields on directed C19 cubic geometry. Version 2.0 evaluates the V3.7 action,
-both reciprocal accelerations, and a synchronous centered update. It does not
-by itself establish a physical electron, Maxwell theory, gravity, or continuum
-closure.
+**lfm-physics** is a focused research library for two native complex
+three-component fields on directed C19 cubic geometry. Version 3.0 evaluates
+the V3.7 action, both reciprocal accelerations, a synchronous centered update,
+and the supported equation hierarchy with explicit evidence status.
 
 .. code-block:: python
 
@@ -20,16 +19,10 @@ closure.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Getting Started
+   :caption: Equations and API
 
-   installation
-   quickstart
-
-.. toctree::
-   :maxdepth: 2
-   :caption: API Reference
-
-   api/v37
+   DERIVED_AND_LIMIT_EQUATIONS
+   api
 
 .. toctree::
    :maxdepth: 1
@@ -37,11 +30,6 @@ closure.
 
    V3_7_MIGRATION_PREFLIGHT
    V3_7_SOURCE_AUDIT
-   changelog
-   contributing
-
-Historical package 1.x documentation remains in the source tree for
-reproduction but is intentionally excluded from the version 2.0 site.
 
 Indices and tables
 ==================

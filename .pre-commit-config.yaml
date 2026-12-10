@@ -7,7 +7,7 @@ repos:
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        files: &repo_text_files ^(lfm/|tests/|\.github/workflows/|\.github/ISSUE_TEMPLATE/|\.github/PULL_REQUEST_TEMPLATE\.md$|pyproject\.toml$|\.pre-commit-config\.yaml$|README\.md$|CONTRIBUTING\.md$|SECURITY\.md$|CODE_OF_CONDUCT\.md$|CHANGELOG\.md$|\.gitignore$)
+        files: &repo_text_files ^(lfm/|tests/|docs/|\.github/workflows/|\.github/ISSUE_TEMPLATE/|\.github/PULL_REQUEST_TEMPLATE\.md$|pyproject\.toml$|\.pre-commit-config\.yaml$|README\.md$|CONTRIBUTING\.md$|SECURITY\.md$|CODE_OF_CONDUCT\.md$|CHANGELOG\.md$|CITATION\.cff$|\.gitignore$)
       - id: end-of-file-fixer
         files: *repo_text_files
       - id: check-yaml
