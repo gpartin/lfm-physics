@@ -31,7 +31,7 @@ nitpicky = True
 nitpick_ignore_regex = [
     ("py:class", r"(numpy|np)\.ndarray"),
     ("py:data", r"typing\.Any"),
-    ("py:class", r"collections\.abc\.(Callable|Mapping)"),
+    ("py:class", r"collections\.abc\.(Callable|Iterable|Mapping)"),
     ("py:class", r"pathlib\.Path"),
     ("py:class", r"(EquationStatus|InputKind|EvidenceKind)"),
     ("py:data", r"Ellipsis"),
