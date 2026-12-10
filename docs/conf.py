@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.abspath(".."))
 project = "lfm-physics"
 copyright = "2026, Greg D. Partin"
 author = "Greg D. Partin"
-release = "3.0.0"
-version = "3.0"
+release = "3.2.0"
+version = "3.2"
 
 # -- General configuration ---------------------------------------------------
 
@@ -27,6 +27,15 @@ extensions = [
 
 templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+nitpicky = True
+nitpick_ignore_regex = [
+    ("py:class", r"(numpy|np)\.ndarray"),
+    ("py:data", r"typing\.Any"),
+    ("py:class", r"collections\.abc\.(Callable|Iterable|Mapping)"),
+    ("py:class", r"pathlib\.Path"),
+    ("py:class", r"(EquationStatus|InputKind|EvidenceKind)"),
+    ("py:data", r"Ellipsis"),
+]
 
 # -- Options for HTML output -------------------------------------------------
 

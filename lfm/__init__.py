@@ -5,8 +5,25 @@ readouts are public. No scalar-chi compatibility engine or particle catalog
 is shipped.
 """
 
-__version__ = "3.1.0"
+__version__ = "3.2.0"
 
+from lfm.artifacts import (
+    load_checkpoint,
+    save_checkpoint,
+    sha256_file,
+    verify_evidence_bundle,
+    write_evidence_bundle,
+)
+from lfm.derivations import (
+    AuthorityReceipt,
+    DerivationEvaluation,
+    DerivationRegistry,
+    DerivationSpec,
+    ScalarResidualReport,
+    builtin_derivation_specs,
+    default_registry,
+    evaluate_derivation,
+)
 from lfm.derived import (
     DERIVED_EQUATIONS,
     DIRAC_ALPHA,
@@ -18,6 +35,19 @@ from lfm.derived import (
     source_free_maxwell_residual,
     weak_clock_green_kernel,
     weak_clock_poisson_residual,
+)
+from lfm.diagnostics import (
+    HamiltonianEstimate,
+    PhaseChargeReport,
+    RelativeDrift,
+    StateHealthReport,
+    hamiltonian_estimate,
+    hamiltonian_observer,
+    health_observer,
+    phase_charge_observer,
+    phase_charges,
+    relative_drift,
+    state_health,
 )
 from lfm.equations import EquationRecord, EquationStatus, equations_with_status
 from lfm.limits import (
@@ -90,6 +120,7 @@ from lfm.patterns import (
     schrodinger_envelope_mode,
     vacuum_pattern,
 )
+from lfm.redteam import BuiltinRedTeamReport, run_builtin_red_team
 from lfm.v37 import (
     C19_DIRECTIONS,
     C19_WEIGHTS,
@@ -114,6 +145,16 @@ from lfm.v37 import (
     potential_energy,
     wedge,
 )
+from lfm.validation import (
+    ControlCase,
+    ControlResult,
+    FalsificationReport,
+    RefinementPlan,
+    RefinementPoint,
+    RefinementReport,
+    run_falsification,
+    run_refinement,
+)
 
 ALL_EQUATIONS: tuple[EquationRecord, ...] = LIMIT_EQUATIONS + DERIVED_EQUATIONS
 
@@ -125,6 +166,7 @@ SimulationConfig = V37Config
 __all__ = [
     "__version__",
     "ALL_EQUATIONS",
+    "AuthorityReceipt",
     "B",
     "C19_DIRECTIONS",
     "C19_POSITIVE_DIRECTIONS",
@@ -134,6 +176,9 @@ __all__ = [
     "C19_WEIGHTS",
     "CHI0",
     "DERIVED_EQUATIONS",
+    "DerivationEvaluation",
+    "DerivationRegistry",
+    "DerivationSpec",
     "DiracPlaneWave",
     "DiracReport",
     "DIRAC_ALPHA",
@@ -142,6 +187,11 @@ __all__ = [
     "EFFECTIVE_MASS",
     "EquationRecord",
     "EquationStatus",
+    "FalsificationReport",
+    "ControlCase",
+    "ControlResult",
+    "BuiltinRedTeamReport",
+    "HamiltonianEstimate",
     "KAPPA",
     "KG_MASS",
     "KG_MASS_SQUARED",
@@ -153,13 +203,20 @@ __all__ = [
     "MaxwellResidual",
     "MaxwellWaveReport",
     "ObservationSample",
+    "PhaseChargeReport",
     "QUANTUM_EULER_COEFFICIENT",
     "SCHRODINGER_COEFFICIENT",
     "SchrodingerReport",
     "ResidualNorm",
     "RunResult",
+    "RefinementPlan",
+    "RefinementPoint",
+    "RefinementReport",
+    "RelativeDrift",
+    "ScalarResidualReport",
     "Simulation",
     "SimulationConfig",
+    "StateHealthReport",
     "V37Acceleration",
     "V37Composites",
     "V37Config",
@@ -167,6 +224,7 @@ __all__ = [
     "V37Simulation",
     "V37State",
     "accelerations",
+    "builtin_derivation_specs",
     "c19_laplacian",
     "c19_neighbor_sum",
     "c19_spatial_symbol",
@@ -178,20 +236,26 @@ __all__ = [
     "composites",
     "continuity_residual",
     "density",
+    "default_registry",
     "dirac_plane_wave",
     "divergence",
     "equations_with_status",
+    "evaluate_derivation",
     "exact_rest_frequency_shift",
     "free_dirac_hamiltonian",
     "free_dirac_residual",
     "hamilton_jacobi_residual",
     "hamiltonian",
+    "hamiltonian_estimate",
+    "hamiltonian_observer",
+    "health_observer",
     "kinetic_energy",
     "klein_gordon_mode",
     "klein_gordon_observer",
     "klein_gordon_omega_squared",
     "klein_gordon_residual",
     "lagrangian",
+    "load_checkpoint",
     "liouville_residual",
     "madelung_velocity",
     "mass_moment_residual",
@@ -207,10 +271,17 @@ __all__ = [
     "momentum_moment_residual",
     "negative_c19_laplacian",
     "periodic_spectral_gradient",
+    "phase_charge_observer",
+    "phase_charges",
     "potential_energy",
     "pressureless_euler_residual",
     "quantum_euler_rhs",
     "quantum_hamilton_jacobi_residual",
+    "relative_drift",
+    "run_builtin_red_team",
+    "run_falsification",
+    "run_refinement",
+    "save_checkpoint",
     "schrodinger_frequency",
     "schrodinger_envelope_mode",
     "schrodinger_observer",
@@ -218,10 +289,14 @@ __all__ = [
     "schrodinger_remainder_bound",
     "schrodinger_residual",
     "source_free_maxwell_residual",
+    "sha256_file",
+    "state_health",
     "inverse_radius_pattern",
     "curl",
     "vacuum_pattern",
     "weak_clock_green_kernel",
     "weak_clock_poisson_residual",
+    "verify_evidence_bundle",
     "wedge",
+    "write_evidence_bundle",
 ]

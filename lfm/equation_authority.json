@@ -1,36 +1,18 @@
 {
-  "schema_version": "1.0.0",
-  "package_version": "3.1.0",
-  "native_action": {
+  "schema_version": "2.0.0",
+  "package_version": "3.2.0",
+  "paper45_v40_5": {
     "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
-    "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
-    "file": "LeanEinstein/V37Substrate.lean",
-    "sha256": "c8739d42b41dc9338ef4e35a20435a923826419d6c0af2d622171b71e6eafcdc"
+    "commit": "0461f772027a5b649c927b3c752bef2b288c8270",
+    "files": {
+      "LeanEinstein/FlatClockAction.lean": "9443a85b648a9212fbd042a86979ca601c0dd54cee7eadf09a1c4c38b36130c6",
+      "LeanEinstein/FlatClockFoundation.lean": "5afe805c731b0d8c68a9ebbd1584c008cc6426e4c4174b8ee9c5b184e25fbec4",
+      "LeanEinstein/FlatClockShared.lean": "dbc59f977da8b448258691422f11c84e7a7f4debf6336380f73b478a9c013659",
+      "LeanEinstein/ChiSpatialVariation.lean": "8255e1c34128c6fed9e855d070a2256f9abb0cc56db298827b197704cc6b7732"
+    }
   },
-  "klein_gordon_schrodinger": {
-    "repository": "https://github.com/gpartin/LeanKleinGordonDerivation",
-    "commit": "9a769ff129d309da3a17566e6c6fa27107341612",
-    "stage_10_file": "KleinGordonFormal/Core/KleinGordon010Certificate.lean",
-    "stage_10_sha256": "f3ddb838e6bb2c687d7adb6a1005d2d1744227354ba12c48c56f53f9ed50064f",
-    "stage_14_file": "KleinGordonFormal/Core/KleinGordon014EvolutionConvergence.lean",
-    "stage_14_sha256": "813f7fa9734536896e7893f126a438fb4b8684adf4d9f965679298c9b82ecfec"
-  },
-  "three_scoped_sectors": {
-    "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
-    "commit": "04d1a57326b30c368095cc8e95f18757ae48890e",
-    "file": "LeanEinstein/Stage2/ThreeSectors.lean",
-    "sha256": "cc733454536216820ab400680311c6a35dceabda8ecfc40cc28cf9abc4dc255f",
-    "lean_dirac_dependency_commit": "b9a928a71746a23a154c91f3211110e12fe18a22"
-  },
-  "documented_consequences": {
-    "source": "Paper 45 V40.5 limit-equation hierarchy",
-    "status": "derived consequences with explicit regularity or closure assumptions; not separate Lean gates"
-  },
-  "pattern_measurement_api": {
-    "version": "3.1.0",
-    "native_maxwell_source": "LeanEinstein/Corkscrew.lean and LeanEinstein/Stage2/CorkscrewMaxwell.lean",
-    "kg_source": "KleinGordonFormal/Core/KleinGordon002ScalarTangent.lean and KleinGordon003LatticeDispersion.lean",
-    "inverse_radius_source": "LeanEinstein/Stage2/C19Green.lean and PointSource.lean",
-    "claim_boundary": "Constructors and residual measurements preserve the registered sector scope and add no evolution law."
-  }
+  "scope_note": "This receipt selects Paper 45 v40.5 for lfm-physics. It does not rewrite the separate C:/Papers repository-wide authority file.",
+  "equation_registry": "lfm.ALL_EQUATIONS",
+  "derivation_registry": "lfm.default_registry()",
+  "claim_boundary": "Residual matches preserve each registered scope and evidence kind; analytic references and derived readouts are not native-emergence demonstrations."
 }

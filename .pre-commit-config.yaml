@@ -7,7 +7,7 @@ repos:
     rev: v4.6.0
     hooks:
       - id: trailing-whitespace
-        files: &repo_text_files ^(lfm/|tests/|docs/|\.github/workflows/|\.github/ISSUE_TEMPLATE/|\.github/PULL_REQUEST_TEMPLATE\.md$|pyproject\.toml$|\.pre-commit-config\.yaml$|README\.md$|CONTRIBUTING\.md$|SECURITY\.md$|CODE_OF_CONDUCT\.md$|CHANGELOG\.md$|CITATION\.cff$|\.gitignore$)
+        files: &repo_text_files ^(lfm/|tests/|docs/|examples/|scripts/|benchmarks/|\.github/workflows/|\.github/ISSUE_TEMPLATE/|\.github/PULL_REQUEST_TEMPLATE\.md$|pyproject\.toml$|\.pre-commit-config\.yaml$|README\.md$|CONTRIBUTING\.md$|SECURITY\.md$|CODE_OF_CONDUCT\.md$|CHANGELOG\.md$|CITATION\.cff$|codemeta\.json$|paper\.(md|bib)$|\.gitignore$)
       - id: end-of-file-fixer
         files: *repo_text_files
       - id: check-yaml
@@ -17,7 +17,7 @@ repos:
       - id: check-merge-conflict
         files: *repo_text_files
       - id: debug-statements
-        files: &python_files ^(lfm/|tests/).*\.py$
+        files: &python_files ^(lfm/|tests/|examples/|scripts/|benchmarks/).*\.py$
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.7

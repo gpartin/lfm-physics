@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "lfm-physics: Lean-Backed V3.7 Action and Equation Library"
+title: "lfm-physics: Lean-Backed V3.7 Simulation and Derivation Toolkit"
 abstract: >
   A Python research library implementing the finite periodic LeanEinstein
   V3.7 action for two native complex three-component fields on directed C19
@@ -12,11 +12,11 @@ authors:
     given-names: Greg D.
     email: gpartin@gmail.com
     orcid: "https://orcid.org/0009-0004-0327-6528"
-version: "3.1.0"
+version: "3.2.0"
 date-released: 2026-12-09
 license: MIT
 repository-code: "https://github.com/gpartin/lfm-physics"
-url: "https://lfm-physics.readthedocs.io"
+url: "https://gpartin.github.io/lfm-physics/"
 keywords:
   - physics
   - simulation
@@ -27,13 +27,13 @@ keywords:
   - C19-geometry
 preferred-citation:
   type: software
-  title: "lfm-physics: Lean-Backed V3.7 Action and Equation Library"
+  title: "lfm-physics: Lean-Backed V3.7 Simulation and Derivation Toolkit"
   authors:
     - family-names: Partin
       given-names: Greg D.
       orcid: "https://orcid.org/0009-0004-0327-6528"
-  version: "3.1.0"
+  version: "3.2.0"
   date-released: 2026-12-09
   license: MIT
   repository-code: "https://github.com/gpartin/lfm-physics"
-  url: "https://lfm-physics.readthedocs.io"
+  url: "https://gpartin.github.io/lfm-physics/"
