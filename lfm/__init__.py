@@ -1,21 +1,12 @@
-"""
-LFM — Lattice Field Medium Physics Library
-===========================================
+"""Lattice Field Medium numerical research library.
 
-Simulate the universe from two equations.
-
-Quick start::
-
-    import lfm
-
-    sim = lfm.Simulation(lfm.SimulationConfig(grid_size=64))
-    sim.place_soliton((32, 32, 32), amplitude=6.0)
-    sim.equilibrate()
-    sim.run(steps=2000)
-    print(sim.metrics())
+Version 2.0 promotes the finite periodic LeanEinstein V3.7 action through
+``V37Simulation`` and ``V37Config``.  Package 1.x's scalar-chi API remains
+importable for historical reproduction and is also grouped in ``lfm.legacy``.
+It does not implement V3.7.
 """
 
-__version__ = "1.4.1"
+__version__ = "2.0.0"
 
 from lfm.analysis import (
     angular_momentum_density,
@@ -60,9 +51,13 @@ from lfm.analysis import (
     measure_force,
     measure_separation,
     metric_perturbation,
+    metric_refractive_index,
     momentum_density,
+    noether_spatial_current,
+    op05_spherical_chi_deflection,
     phase_coherence,
     phase_field,
+    positive_noether_current,
     power_spectrum,
     precession_rate,
     project_field_onto_modes,
@@ -71,6 +66,7 @@ from lfm.analysis import (
     rotation_curve,
     rotation_curve_fit,
     schwarzschild_chi,
+    schwarzschild_radius_si,
     smoothed_color_variance,
     sparc_load,
     spinor_center_of_energy,
@@ -99,7 +95,9 @@ from lfm.constants import (
     AGE_UNIVERSE_GYR,
     ALPHA_EM,
     ALPHA_S,
+    ARCSEC_PER_RADIAN,
     BETA_0,
+    C_SI,
     CHI0,
     D_ST,
     DT_DEFAULT,
@@ -107,6 +105,7 @@ from lfm.constants import (
     E_AMPLITUDE_BY_GRID,
     EPSILON_CC,
     EPSILON_W,
+    G_SI,
     KAPPA,
     KAPPA_C,
     KAPPA_STRING,
@@ -125,6 +124,8 @@ from lfm.constants import (
     SA_GAMMA,
     SA_L,
     SIN2_THETA_W,
+    SOLAR_MASS_KG,
+    SOLAR_RADIUS_M,
     TOTAL_RADIUS_LOWER_BOUND_PLANCK,
     Z2_COORD,
     D,
@@ -156,13 +157,20 @@ from lfm.fields import (
     disk_positions,
     disk_velocities,
     equilibrate_chi,
+    equilibrate_chi_19pt,
     equilibrate_from_fields,
+    equilibrate_from_fields_19pt,
     gaussian_soliton,
     gaussian_spinor,
     grid_positions,
     initialize_disk,
     place_solitons,
+    planar_r1_light_packet,
     poisson_solve_fft,
+    poisson_solve_fft_19pt,
+    r1_light_acceleration,
+    r1_light_step,
+    r1_vacuum_subtracted_potential,
     seed_noise,
     sparse_positions,
     spherical_phase_source,
@@ -295,16 +303,58 @@ from lfm.scenarios import (
 from lfm.simulation import Simulation
 from lfm.sweep import sweep, sweep_2d
 from lfm.units import CosmicScale, PlanckScale
+from lfm.v37 import (
+    V37Acceleration,
+    V37Composites,
+    V37Config,
+    V37Potential,
+    V37Simulation,
+    V37State,
+)
+from lfm.v37 import (
+    accelerations as v37_accelerations,
+)
+from lfm.v37 import (
+    centered_step as v37_centered_step,
+)
+from lfm.v37 import (
+    hamiltonian as v37_hamiltonian,
+)
+from lfm.v37 import (
+    lagrangian as v37_lagrangian,
+)
+from lfm.v37 import (
+    potential_energy as v37_potential_energy,
+)
 from lfm.viz.celestial import animate_celestial_3d
 from lfm.viz.collision import animate_collision_3d
 from lfm.viz.quantum import animate_3d_slices, animate_double_slit_3d
 
 __all__ = [
     "__version__",
+    # Canonical LeanEinstein V3.7 API
+    "V37Acceleration",
+    "V37Composites",
+    "V37Config",
+    "V37Potential",
+    "V37Simulation",
+    "V37State",
+    "v37_accelerations",
+    "v37_centered_step",
+    "v37_hamiltonian",
+    "v37_lagrangian",
+    "v37_potential_energy",
+    # The remaining exports are retained pre-V3.7 APIs. Prefer lfm.legacy
+    # when reproducing package 1.x work.
     # Constants
     "CHI0",
     "D",
     "D_ST",
+    "G_SI",
+    "C_SI",
+    "SOLAR_MASS_KG",
+    "SOLAR_RADIUS_M",
+    "ARCSEC_PER_RADIAN",
     "KAPPA",
     "KAPPA_C",
     "KAPPA_STRING",
@@ -362,13 +412,20 @@ __all__ = [
     "place_solitons",
     "wave_kick",
     "poisson_solve_fft",
+    "poisson_solve_fft_19pt",
     "equilibrate_chi",
+    "equilibrate_chi_19pt",
     "equilibrate_from_fields",
+    "equilibrate_from_fields_19pt",
     "seed_noise",
     "uniform_chi",
     "tetrahedral_positions",
     "sparse_positions",
     "spherical_phase_source",
+    "planar_r1_light_packet",
+    "r1_vacuum_subtracted_potential",
+    "r1_light_acceleration",
+    "r1_light_step",
     "grid_positions",
     "disk_positions",
     "disk_velocities",
@@ -454,11 +511,16 @@ __all__ = [
     "time_dilation_factor",
     "gravitational_potential",
     "schwarzschild_chi",
+    "schwarzschild_radius_si",
+    "metric_refractive_index",
+    "op05_spherical_chi_deflection",
     "find_apparent_horizon",
     "horizon_mass",
     # Phase (EM / charge)
     "phase_field",
     "charge_density",
+    "noether_spatial_current",
+    "positive_noether_current",
     "phase_coherence",
     "coulomb_interaction_energy",
     # Angular momentum

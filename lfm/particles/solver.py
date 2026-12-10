@@ -55,7 +55,10 @@ if TYPE_CHECKING:
 try:
     import cupy as cp
 
-    _HAS_CUPY = True
+    try:
+        _HAS_CUPY = bool(cp.cuda.runtime.getDeviceCount())
+    except Exception:  # Package present, but no usable CUDA runtime/device.
+        _HAS_CUPY = False
 except ImportError:
     cp = None  # type: ignore[assignment]
     _HAS_CUPY = False

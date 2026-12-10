@@ -1,5 +1,9 @@
 # Troubleshooting
 
+The first section below applies to `V37Simulation`. Later references to
+`Simulation`, scalar chi, absorbing boundaries, or package 1.x particle tools
+are historical legacy guidance.
+
 Common problems and how to fix them.
 
 ---

@@ -1,6 +1,10 @@
-"""
-Backend-Powered Evolver
-=======================
+"""Historical package 1.x scalar-chi backend evolver.
+
+This module is retained for reproduction and does not implement V3.7.  Use
+:class:`lfm.v37.V37Simulation` for the current research action.
+
+Legacy Backend-Powered Evolver
+==============================
 
 High-performance evolution loop using the backend system.
 Matches the production double-buffering pattern from the canonical

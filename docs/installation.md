@@ -51,24 +51,24 @@ pip install -e ".[all,dev]"
 ```python
 import lfm
 print(lfm.__version__)
-print(f"χ₀ = {lfm.CHI0}")  # should print 19
-print(f"GPU available: {lfm.gpu_available()}")
+from lfm.v37 import CHI0, KAPPA, B
+print(CHI0, KAPPA, B)  # 19.0, 19.0, 1.0
 ```
 
 ## Backend detection
 
-The library auto-detects GPU availability at import time:
+`V37Simulation` can auto-detect optional CuPy execution:
 
-- **GPU**: CuPy backend is used if `cupy-cuda12x` is installed and a CUDA device
-  is present.  All arrays are kept on the GPU; no copies are made unless you
-  access field properties directly.
-- **CPU**: NumPy backend is used as a transparent fallback.  All simulation
-  results are identical; the CPU path is simply slower for large grids.
+- **GPU**: CuPy is used if it is installed and a CUDA device is present.
+- **CPU**: NumPy is the fallback.
 
 You can force a specific backend:
 
 ```python
-sim = lfm.Simulation(config, backend="cpu")   # always CPU
-sim = lfm.Simulation(config, backend="gpu")   # raise if no GPU
-sim = lfm.Simulation(config, backend="auto")  # default
+sim = lfm.V37Simulation(lfm.V37Config(grid_size=16, backend="cpu"))
+sim = lfm.V37Simulation(lfm.V37Config(grid_size=16, backend="gpu"))
+sim = lfm.V37Simulation(lfm.V37Config(grid_size=16, backend="auto"))
 ```
+
+CPU/GPU parity means the same finite V3.7 formulas are evaluated. Floating
+point roundoff can still differ between devices.

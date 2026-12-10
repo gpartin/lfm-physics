@@ -13,12 +13,9 @@ from lfm.sweep import sweep
 
 
 def _cupy_available() -> bool:
-    try:
-        import cupy  # noqa: F401
+    from lfm.core.backends import gpu_available
 
-        return True
-    except ImportError:
-        return False
+    return gpu_available()
 
 
 # --------------------------------------------------------------------------

@@ -1,7 +1,8 @@
-Constants
-=========
+Legacy package 1.x constants
+============================
 
-All LFM fundamental constants are derived from :math:`\chi_0 = 19`.
+These constants support the historical scalar-chi engine. The V3.7 constants
+are exported by :mod:`lfm.v37`.
 
 .. automodule:: lfm.constants
    :members:

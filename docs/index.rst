@@ -1,22 +1,22 @@
 lfm-physics
 ===========
 
-*Simulate the universe from two equations.*
+*Numerically evaluate the finite periodic LeanEinstein V3.7 action.*
 
-**lfm-physics** is a Python library for running Lattice Field Medium (LFM)
-simulations — a computational physics framework in which gravity,
-electromagnetism, dark matter, and structure formation all emerge from a pair of
-coupled wave equations discretised on a 3D cubic lattice.
+**lfm-physics** is a research library for two native complex three-component
+fields on directed C19 cubic geometry. Version 2.0 evaluates the V3.7 action,
+both reciprocal accelerations, and a synchronous centered update. It does not
+by itself establish a physical electron, Maxwell theory, gravity, or continuum
+closure.
 
 .. code-block:: python
 
    import lfm
 
-   sim = lfm.Simulation(lfm.SimulationConfig(grid_size=64))
-   sim.place_soliton((32, 32, 32), amplitude=6.0)
-   sim.equilibrate()          # χ-field adjusts via GOV-02 → gravity well
-   sim.run(steps=10_000)
-   print(sim.metrics())
+   sim = lfm.V37Simulation(lfm.V37Config(grid_size=16, dt=0.005))
+   sim.run(100)
+   psi, chi = sim.fields()
+   print(sim.energy())
 
 .. toctree::
    :maxdepth: 2
@@ -24,28 +24,24 @@ coupled wave equations discretised on a 3D cubic lattice.
 
    installation
    quickstart
-   examples
 
 .. toctree::
    :maxdepth: 2
    :caption: API Reference
 
-   api/simulation
-   api/config
-   api/constants
-   api/fields
-   api/analysis
-   api/viz
-   api/units
-   api/io
-   api/core
+   api/v37
 
 .. toctree::
    :maxdepth: 1
    :caption: Project
 
+   V3_7_MIGRATION_PREFLIGHT
+   V3_7_SOURCE_AUDIT
    changelog
    contributing
+
+Historical package 1.x documentation remains in the source tree for
+reproduction but is intentionally excluded from the version 2.0 site.
 
 Indices and tables
 ==================

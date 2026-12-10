@@ -1,5 +1,9 @@
 # LFM in Five Minutes
 
+> **Historical package 1.x material.** This page describes the former
+> scalar-chi framework, not the LeanEinstein V3.7 action. See the project
+> README and the V3.7 quick-start guide for the current package API.
+
 A minimal introduction to the physics behind the `lfm-physics` library.
 
 ---

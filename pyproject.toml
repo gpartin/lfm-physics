@@ -4,17 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfm-physics"
-version = "1.4.1"
-description = "Lattice Field Medium physics simulation library"
+version = "2.0.0"
+description = "V3.7 Lattice Field Medium action and numerical research library"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "Greg Partin", email = "gpartin@gmail.com" },
+    { name = "Greg D. Partin", email = "gpartin@gmail.com" },
 ]
-keywords = ["physics", "simulation", "lattice", "field-theory", "klein-gordon"]
+keywords = ["physics", "simulation", "lattice", "field-theory", "formal-verification"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
@@ -64,6 +64,10 @@ Issues = "https://github.com/gpartin/lfm-physics/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["lfm"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

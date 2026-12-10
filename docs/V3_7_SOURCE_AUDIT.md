@@ -1,0 +1,52 @@
+# V3.7 implementation source audit
+
+## Formal source
+
+- Repository: `https://github.com/gpartin/LeanEinsteinDerivation`
+- Reviewed commit: `04d1a57326b30c368095cc8e95f18757ae48890e`
+- Action: `LeanEinstein/V37Substrate.lean`
+- Complete real-coordinate variation:
+  `LeanEinstein/Stage1/VariationalTools.lean`
+- Centered equations: `LeanEinstein/Stage1/Equations.lean`
+
+The exact SHA-256 values are packaged in `lfm/v37/authority.json`.
+
+## Numerical transcription
+
+The Python implementation retains:
+
+- two complex three-component fields;
+- unit kinetic normalization for both fields;
+- the sixth-power chi-density well;
+- the mixed local density and Psi self-energy;
+- all 18 directed C19 area bonds;
+- all 18 directed C19 chi-spring bonds; and
+- the synchronous centered two-layer update.
+
+The implementation's `wedge` function returns the standard cross-product
+vector. Lean stores the same exterior area in `(01, 02, 12)` coordinates.
+The map from Lean's coordinates to the Python coordinates is
+
+```text
+(A01, A02, A12) -> (A12, -A02, A01).
+```
+
+This is an orthogonal signed permutation. It preserves the norm of every area
+and every neighboring area difference, so it leaves the action unchanged. It
+also makes the compact published force terms literal standard cross products.
+
+## Independent numerical checks
+
+`tests/test_v37.py` perturbs arbitrary real and imaginary components of both
+fields and compares a centered finite difference of the complete potential
+with the contraction of the two implemented accelerations. This check covers
+the local, area, and chi-spring forces and both endpoints of every directed
+bond. Separate tests cover C19 enumeration, the exact vacuum, synchronous
+buffer semantics, centered reversibility, field shape, and optional CPU/GPU
+parity.
+
+## Claim boundary
+
+These checks establish a faithful finite-lattice numerical transcription of
+the reviewed action. They are not a proof of a continuum limit or of any
+proposed physical interpretation.

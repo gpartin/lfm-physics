@@ -4,6 +4,47 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [2.0.0] - 2026-12-09
+
+### Added
+
+- Canonical `lfm.v37` API for the LeanEinstein V3.7 finite periodic action.
+- Native `Psi, chi in C^3` complex field storage and the exact directed C19
+  local, exterior-area, and chi-spring potential terms.
+- Both compact action-derived accelerations and a synchronous two-layer
+  centered update with no projection, clipping, damping, or inserted force.
+- NumPy execution plus optional CuPy execution of the same array formulas.
+- A machine-readable source-authority record pinned to the Lean definitions.
+- Independent real-coordinate finite-difference tests of the full action
+  gradient, including real and imaginary perturbations of both fields.
+- Compatibility fixes for current NumPy and PyVista type stubs so the existing
+  repository-wide mypy gate remains clean.
+
+### Changed
+
+- Documentation and quick start now select V3.7 as the current research API.
+- Package status changed from production/stable to alpha to reflect the open
+  physical and continuum-validation gates.
+
+### Deprecated
+
+- The package 1.x scalar-chi/Laplacian solver. It remains available through
+  `lfm.legacy` solely for reproduction of historical runs; its results are not
+  relabeled as V3.7 evidence.
+
+## [1.4.3] - 2026-07-06
+
+### Added
+
+- R1 light-current helpers for package-native gravitational-lensing probes:
+  `planar_r1_light_packet()`, `r1_vacuum_subtracted_potential()`,
+  `r1_light_acceleration()`, and `r1_light_step()`.
+- Noether-current readouts: `noether_spatial_current()` and
+  `positive_noether_current()`.
+- 19-point-stencil-consistent FFT Poisson/equilibrium helpers:
+  `poisson_solve_fft_19pt()`, `equilibrate_chi_19pt()`, and
+  `equilibrate_from_fields_19pt()`.
+
 ## [1.4.1] - 2026-04-24
 
 ### Fixed

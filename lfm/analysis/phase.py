@@ -19,6 +19,14 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 
+def _runtime_float_dtype(*arrays: object) -> type[np.float32] | type[np.float64]:
+    for arr in arrays:
+        dtype = getattr(arr, "dtype", None)
+        if dtype is not None and np.dtype(dtype) == np.dtype(np.float64):
+            return np.float64
+    return np.float32
+
+
 def phase_field(
     psi_r: NDArray,
     psi_i: NDArray,
@@ -74,6 +82,36 @@ def charge_density(
     dpsi_i_dt = (psi_i - psi_i_prev) / dt
     # ρ = Im(Ψ* · dΨ/dt) = psi_r * dpsi_i_dt - psi_i * dpsi_r_dt
     return psi_r * dpsi_i_dt - psi_i * dpsi_r_dt
+
+
+def noether_spatial_current(
+    psi_r: NDArray,
+    psi_i: NDArray,
+    axis: int = 0,
+) -> NDArray:
+    """Compute spatial Noether current along one lattice axis.
+
+    j_axis = Im(conj(Psi) * d_axis Psi). A centered finite difference is
+    used on the periodic lattice.
+    """
+    if axis not in (0, 1, 2):
+        raise ValueError("axis must be 0, 1, or 2")
+    dpsi_r = 0.5 * (np.roll(psi_r, -1, axis=axis) - np.roll(psi_r, 1, axis=axis))
+    dpsi_i = 0.5 * (np.roll(psi_i, -1, axis=axis) - np.roll(psi_i, 1, axis=axis))
+    out_dtype = _runtime_float_dtype(psi_r, psi_i)
+    return (psi_r * dpsi_i - psi_i * dpsi_r).astype(out_dtype)
+
+
+def positive_noether_current(
+    psi_r: NDArray,
+    psi_i: NDArray,
+    axis: int = 0,
+) -> NDArray:
+    """Return only the positive outgoing part of spatial Noether current."""
+    out_dtype = _runtime_float_dtype(psi_r, psi_i)
+    return np.maximum(noether_spatial_current(psi_r, psi_i, axis=axis), out_dtype(0.0)).astype(
+        out_dtype
+    )
 
 
 def phase_coherence(

@@ -1,6 +1,11 @@
-"""
-Simulation Facade
-=================
+"""Historical package 1.x scalar-chi simulation facade.
+
+This class does not implement the LeanEinstein V3.7 action.  It remains
+available for reproduction of old runs; new work should use
+:class:`lfm.v37.V37Simulation`.
+
+Legacy Simulation Facade
+========================
 
 High-level ``Simulation`` class that ties together Config, Fields,
 Evolver, and Analysis into a single convenient API.

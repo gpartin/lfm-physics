@@ -10,10 +10,10 @@ sys.path.insert(0, os.path.abspath(".."))
 # -- Project information -----------------------------------------------------
 
 project = "lfm-physics"
-copyright = "2026, Greg Partin"
-author = "Greg Partin"
-release = "1.2.0"
-version = "1.2"
+copyright = "2026, Greg D. Partin"
+author = "Greg D. Partin"
+release = "2.0.0"
+version = "2.0"
 
 # -- General configuration ---------------------------------------------------
 
@@ -21,18 +21,33 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
-    "sphinx.ext.intersphinx",
     "sphinx_autodoc_typehints",
     "myst_parser",
 ]
 
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "PARTICLE_MOTION.md",
+    "examples.md",
+    "primer.md",
+    "troubleshooting.md",
+    "api/analysis.rst",
+    "api/config.rst",
+    "api/constants.rst",
+    "api/core.rst",
+    "api/fields.rst",
+    "api/io.rst",
+    "api/simulation.rst",
+    "api/units.rst",
+    "api/viz.rst",
+]
 
 # -- Options for HTML output -------------------------------------------------
 
 html_theme = "furo"
-html_static_path = ["_static"]
 
 html_theme_options = {
     "sidebar_hide_name": False,
@@ -60,14 +75,6 @@ napoleon_numpy_docstring = True
 napoleon_include_init_with_doc = True
 napoleon_use_param = True
 napoleon_use_rtype = True
-
-# -- InterSphinx mapping -----------------------------------------------------
-
-intersphinx_mapping = {
-    "python": ("https://docs.python.org/3/", None),
-    "numpy": ("https://numpy.org/doc/stable/", None),
-    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
-}
 
 # -- MyST (Markdown support) -------------------------------------------------
 

@@ -1,6 +1,11 @@
-"""
-Leapfrog Time Integrator
-========================
+"""Historical package 1.x scalar-chi leapfrog integrator.
+
+This module does not implement the LeanEinstein V3.7 action.  New work should
+use :mod:`lfm.v37`; this implementation remains for exact reproduction of old
+package runs.
+
+Legacy Leapfrog Time Integrator
+===============================
 
 Coupled GOV-01 + GOV-02 evolution using Verlet (leapfrog) integration.
 
