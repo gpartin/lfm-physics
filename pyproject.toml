@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "lfm-physics"
-version = "3.2.0"
+version = "3.2.1"
 description = "Lean-backed V3.7 LFM simulation and falsifiable derivation toolkit"
 readme = "README.md"
 license = "MIT"
@@ -57,6 +57,8 @@ Homepage = "https://github.com/gpartin/lfm-physics"
 Documentation = "https://gpartin.github.io/lfm-physics/"
 Repository = "https://github.com/gpartin/lfm-physics"
 Issues = "https://github.com/gpartin/lfm-physics/issues"
+Funding = "https://emergentphysicslab.com/sponsor"
+"Research website" = "https://emergentphysicslab.com/"
 
 [tool.hatch.build.targets.wheel]
 packages = ["lfm"]

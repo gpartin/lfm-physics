@@ -12,8 +12,8 @@ authors:
     given-names: Greg D.
     email: gpartin@gmail.com
     orcid: "https://orcid.org/0009-0004-0327-6528"
-version: "3.2.0"
-date-released: 2026-12-09
+version: "3.2.1"
+date-released: 2026-12-27
 license: MIT
 repository-code: "https://github.com/gpartin/lfm-physics"
 url: "https://gpartin.github.io/lfm-physics/"
@@ -32,8 +32,8 @@ preferred-citation:
     - family-names: Partin
       given-names: Greg D.
       orcid: "https://orcid.org/0009-0004-0327-6528"
-  version: "3.2.0"
-  date-released: 2026-12-09
+  version: "3.2.1"
+  date-released: 2026-12-27
   license: MIT
   repository-code: "https://github.com/gpartin/lfm-physics"
   url: "https://gpartin.github.io/lfm-physics/"

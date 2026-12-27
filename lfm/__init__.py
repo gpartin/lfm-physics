@@ -5,7 +5,7 @@ readouts are public. No scalar-chi compatibility engine or particle catalog
 is shipped.
 """
 
-__version__ = "3.2.0"
+__version__ = "3.2.1"
 
 from lfm.artifacts import (
     load_checkpoint,
