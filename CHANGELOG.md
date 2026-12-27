@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.1 - 2026-12-27
+
+- Adds repository and PyPI funding links and the Emergent Physics Lab research website.
+- Metadata-only release; no changes to numerical behavior, equations, tests, or authority pins.
+
 ## 3.2.0 - 2026-12-09
 
 ### Derivation testing and reproducibility

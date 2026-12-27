@@ -1,5 +1,7 @@
 # lfm-physics
 
+[Explore the research](https://emergentphysicslab.com/) · [Support the lab monthly](https://emergentphysicslab.com/sponsor)
+
 [![Tests](https://github.com/gpartin/lfm-physics/actions/workflows/test.yml/badge.svg)](https://github.com/gpartin/lfm-physics/actions/workflows/test.yml)
 [![PyPI](https://img.shields.io/pypi/v/lfm-physics)](https://pypi.org/project/lfm-physics/)
 [![Python 3.10 | 3.11 | 3.12](https://img.shields.io/pypi/pyversions/lfm-physics)](https://pypi.org/project/lfm-physics/)

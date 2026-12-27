@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "package_version": "3.2.0",
+  "package_version": "3.2.1",
   "paper45_v40_5": {
     "repository": "https://github.com/gpartin/LeanEinsteinDerivation",
     "commit": "0461f772027a5b649c927b3c752bef2b288c8270",

@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath(".."))
 project = "lfm-physics"
 copyright = "2026, Greg D. Partin"
 author = "Greg D. Partin"
-release = "3.2.0"
+release = "3.2.1"
 version = "3.2"
 
 # -- General configuration ---------------------------------------------------
